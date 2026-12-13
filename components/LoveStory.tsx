@@ -17,23 +17,23 @@ const stories: StoryItem[] = [
   {
     id: 1,
     title: "Awal Bertemu",
-    date: "Lorem Ipsum",
+    date: "Pertemuan Pertama",
     content:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      "Segalanya bermula dari perkenalan sederhana yang perlahan tumbuh menjadi rasa saling percaya. Dari percakapan ringan hingga doa yang sama, kami belajar mengenal satu sama lain dengan tenang.",
   },
   {
     id: 2,
     title: "Lamaran",
     date: "31 Oktober 2026",
     content:
-      "Pada 31 Oktober 2026, dengan penuh rasa cinta dan komitmen, Yuvan melamar Safira. Hari bahagia yang penuh haru dan syukur mengukuhkan langkah kami untuk melangkah menuju ikatan suci pernikahan.",
+      "Pada 31 Oktober 2026, dengan niat yang tulus dan restu kedua keluarga, Yuvan melamar Safira. Hari yang penuh syukur ini mengukuhkan langkah kami menuju ikatan pernikahan.",
   },
   {
     id: 3,
     title: "Menikah",
     date: "31 Januari 2027",
     content:
-      "Pada 31 Januari 2027, dengan izin dan rahmat Allah SWT, kami melangkah bersama membangun bahtera rumah tangga sebagai suami dan istri, menyatukan cinta dan doa dalam ikatan suci pernikahan.",
+      "Pada 31 Januari 2027, dengan izin dan rahmat Allah SWT, kami melangkah bersama membangun rumah tangga sebagai suami dan istri, menyatukan cinta dan doa dalam ikatan suci pernikahan.",
   },
 ];
 
@@ -45,26 +45,24 @@ export default function LoveStory() {
   };
 
   return (
-    <section className="relative px-6 py-12 text-center overflow-hidden bg-[#FFFDF6]">
-      <RevealOnScroll direction="down" delay={0.1}>
-        <div className="flex justify-center mb-2">
+    <section className="relative px-6 py-14 text-center overflow-hidden bg-[#FFFDEE]">
+      <RevealOnScroll delay={0}>
+        <div className="flex justify-center mb-3">
           <Image
             src="/2025/06/kupu.gif"
             alt="Kupu-kupu"
-            width={60}
-            height={60}
+            width={48}
+            height={48}
             className="w-12 h-12 object-contain"
             unoptimized
           />
         </div>
-        <span className="text-[11px] uppercase tracking-[0.25em] text-[#7A5424] font-semibold">
-          Our Journey
-        </span>
-        <h2 className="font-serif text-2xl font-bold text-[#4D2A00] mt-1 mb-2">
-          Love Story
+        <p className="font-body text-xs text-[#7A4B49] mb-1">Perjalanan Kami</p>
+        <h2 className="font-elegant text-3xl font-medium text-[#562826] mb-2">
+          Kisah Cinta
         </h2>
-        <p className="text-xs italic text-[#7A5424] max-w-[280px] mx-auto mb-8">
-          &ldquo;Datangnya cinta adalah takdir, dia datang tak pernah terduga&rdquo;
+        <p className="font-body text-xs text-[#7A4B49] max-w-[300px] mx-auto mb-8 leading-relaxed">
+          Datangnya cinta adalah takdir, hadir perlahan di waktu yang paling tepat.
         </p>
       </RevealOnScroll>
 
@@ -73,31 +71,36 @@ export default function LoveStory() {
         {stories.map((story, idx) => {
           const isOpen = activeId === story.id;
           return (
-            <RevealOnScroll key={story.id} direction="up" delay={0.2 + idx * 0.1}>
-              <div className="bg-[#F9E6A8]/90 backdrop-blur-sm rounded-2xl border border-[#F4D375] overflow-hidden shadow-sm transition-all duration-300">
+            <RevealOnScroll key={story.id} delay={idx * 0.05}>
+              <div className="bg-[#F7F3DD] rounded-2xl border border-[#562826]/12 overflow-hidden">
                 <button
                   onClick={() => toggle(story.id)}
-                  className="w-full px-5 py-4 flex items-center justify-between text-left group cursor-pointer"
+                  aria-expanded={isOpen}
+                  className="w-full px-5 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-[#EFE9CE]/60 transition-colors duration-150"
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-3">
                     <Heart
-                      className={`w-4 h-4 transition-colors ${
-                        isOpen ? "text-[#F2A900] fill-[#F2A900]" : "text-[#7A5424]/50"
+                      className={`w-4 h-4 shrink-0 transition-colors duration-150 ${
+                        isOpen
+                          ? "text-[#562826] fill-[#E9C763]"
+                          : "text-[#7A4B49]"
                       }`}
+                      strokeWidth={1.5}
                     />
                     <div>
-                      <h3 className="font-serif text-sm font-bold text-[#4D2A00] group-hover:text-[#664010] transition-colors">
+                      <h3 className="font-elegant text-lg font-medium text-[#562826] leading-snug">
                         {story.title}
                       </h3>
-                      <span className="text-[10px] text-[#7A5424] block">
+                      <span className="font-body text-xs text-[#7A4B49] block">
                         {story.date}
                       </span>
                     </div>
                   </div>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#7A5424] transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-[#4D2A00]" : ""
+                    className={`w-4 h-4 text-[#7A4B49] transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-[#562826]" : ""
                     }`}
+                    strokeWidth={1.5}
                   />
                 </button>
 
@@ -107,9 +110,13 @@ export default function LoveStory() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: "easeInOut" }}
+                      transition={{
+                        height: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+                        opacity: { duration: 0.25, ease: "easeOut" },
+                      }}
+                      className="overflow-hidden"
                     >
-                      <div className="px-5 pb-5 pt-1 text-xs text-[#664010] leading-relaxed border-t border-[#F4D375]">
+                      <div className="px-5 pb-5 pt-3 font-body text-sm text-[#562826]/90 leading-relaxed border-t border-[#562826]/10 bg-[#FFFDEE]/60">
                         {story.content}
                       </div>
                     </motion.div>

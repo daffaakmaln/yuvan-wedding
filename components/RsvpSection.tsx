@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { ChevronDown } from "lucide-react";
 import RevealOnScroll from "./RevealOnScroll";
 
 interface Comment {
@@ -19,24 +18,24 @@ const initialComments: Comment[] = [
     name: "Asih",
     attendance: "Hadir",
     message:
-      "Selamat menikah Yuvan dan Safira. Semoga berlimpah kebahagiaan, serta keberkahan dalam rumah tangganya 🥰🥰 amiin",
-    timestamp: "2026-10-10 17:20:46",
+      "Selamat menikah Yuvan dan Safira. Semoga berlimpah kebahagiaan serta keberkahan dalam rumah tangganya, aamiin.",
+    timestamp: "2026-10-10 17:20",
   },
   {
     id: "2",
-    name: "Mineesweeper",
+    name: "Raka",
     attendance: "Hadir",
     message:
-      "Selamat menempuh hidup baru, semoga langgeng dan samawah dan cepat dapat momongan",
-    timestamp: "2026-10-09 16:55:11",
+      "Selamat menempuh hidup baru, semoga langgeng, sakinah mawaddah warahmah, dan selalu diberi keberkahan.",
+    timestamp: "2026-10-09 16:55",
   },
   {
     id: "3",
     name: "Nafine",
     attendance: "Hadir",
     message:
-      "Selamat Menempuh Hidup yang baru kak... Smoga dilancarkan sampai hari Akad dan selesai smua rangkaiannya... smoga menjadi keluarga yang Sakinah",
-    timestamp: "2026-10-09 14:12:05",
+      "Selamat menempuh hidup yang baru. Semoga dilancarkan sampai hari akad dan seluruh rangkaian acaranya.",
+    timestamp: "2026-10-09 14:12",
   },
 ];
 
@@ -60,7 +59,7 @@ export default function RsvpSection() {
       const pad = (n: number) => String(n).padStart(2, "0");
       const formattedTimestamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(
         now.getDate(),
-      )} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      )} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
 
       const newComment: Comment = {
         id: Date.now().toString(),
@@ -76,102 +75,138 @@ export default function RsvpSection() {
       setIsSubmitting(false);
       setSubmitted(true);
       setTimeout(() => setSubmitted(false), 3000);
-    }, 500);
+    }, 300);
   };
 
   return (
     <section
       id="rsvp"
-      className="relative px-6 pt-10 pb-16 overflow-hidden bg-[#F2A900]/25"
+      className="relative px-6 py-14 overflow-hidden bg-[#562826]"
     >
-      {/* Top floral decoration header */}
-      <RevealOnScroll direction="down" delay={0.1}>
-        <div className="flex justify-center -mb-2">
+      {/* Top ornament */}
+      <RevealOnScroll delay={0}>
+        <div className="flex justify-center mb-2">
           <Image
             src="/2025/06/Lampu-a-768x660.png"
-            alt="Floral Header"
+            alt="Ornamen Lampu"
             width={140}
-            height={90}
-            className="w-28 opacity-80 drop-shadow-sm"
+            height={120}
+            className="w-24 opacity-90"
           />
         </div>
 
         <div className="text-center mb-6">
-          <h2 className="font-serif text-2xl md:text-3xl font-bold tracking-[0.15em] text-[#4D2A00] uppercase">
-            Ucapan & Doa
+          <p className="font-body text-xs text-[#E9C763] mb-1">
+            Konfirmasi dan Doa
+          </p>
+          <h2 className="font-elegant text-3xl font-medium text-[#FFFDEE]">
+            Ucapan dan Doa
           </h2>
-          <p className="text-xs text-[#664010] mt-1 font-serif italic">
-            Berikan ucapan dan doa terbaik untuk kedua mempelai
+          <p className="font-body text-xs text-[#FFFDEE]/80 mt-1">
+            Berikan doa restu dan konfirmasi kehadiran Anda
           </p>
         </div>
       </RevealOnScroll>
 
-      {/* Form RSVP Card */}
-      <RevealOnScroll direction="up" delay={0.2}>
+      {/* Form RSVP */}
+      <RevealOnScroll delay={0.06}>
         <form
           onSubmit={handleSubmit}
-          className="max-w-[380px] mx-auto space-y-4 text-left"
+          className="max-w-[360px] mx-auto space-y-4 text-left"
         >
-          {/* Input Nama */}
           <div>
-            <label className="text-xs font-serif font-bold text-[#4D2A00] block mb-1.5">
-              Nama:
+            <label
+              htmlFor="rsvp-name"
+              className="font-body text-xs font-medium text-[#FFFDEE] block mb-1.5"
+            >
+              Nama
             </label>
             <input
+              id="rsvp-name"
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="..."
-              className="w-full px-4 py-2.5 text-xs bg-white text-[#4D2A00] rounded-md shadow-sm border border-[#F4D375] focus:outline-none focus:ring-2 focus:ring-[#F2A900] placeholder:text-stone-300"
+              placeholder="Nama Anda"
+              className="w-full h-10 px-3.5 font-body text-sm bg-[#FFFDEE] text-[#562826] rounded-lg border border-[#E9C763]/35 focus:outline-none focus:ring-2 focus:ring-[#E9C763] placeholder:text-[#966A68]/70"
             />
           </div>
 
-          {/* Textarea Ucapan */}
           <div>
-            <label className="text-xs font-serif font-bold text-[#4D2A00] block mb-1.5">
-              Ucapan
+            <label
+              htmlFor="rsvp-attendance"
+              className="font-body text-xs font-medium text-[#FFFDEE] block mb-1.5"
+            >
+              Kehadiran
+            </label>
+            <select
+              id="rsvp-attendance"
+              value={attendance}
+              onChange={(e) =>
+                setAttendance(
+                  e.target.value as "Hadir" | "Tidak Hadir" | "Ragu-Ragu",
+                )
+              }
+              className="w-full h-10 px-3.5 font-body text-sm bg-[#FFFDEE] text-[#562826] rounded-lg border border-[#E9C763]/35 focus:outline-none focus:ring-2 focus:ring-[#E9C763]"
+            >
+              <option value="Hadir">Hadir</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+              <option value="Ragu-Ragu">Masih Ragu</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="rsvp-message"
+              className="font-body text-xs font-medium text-[#FFFDEE] block mb-1.5"
+            >
+              Ucapan dan Doa
             </label>
             <textarea
+              id="rsvp-message"
               required
               rows={4}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="..."
-              className="w-full px-4 py-2.5 text-xs bg-white text-[#4D2A00] rounded-md shadow-sm border border-[#F4D375] focus:outline-none focus:ring-2 focus:ring-[#F2A900] placeholder:text-stone-300 resize-none"
+              placeholder="Tuliskan ucapan dan doa untuk kedua mempelai"
+              className="w-full p-3.5 font-body text-sm bg-[#FFFDEE] text-[#562826] rounded-lg border border-[#E9C763]/35 focus:outline-none focus:ring-2 focus:ring-[#E9C763] placeholder:text-[#966A68]/70 resize-none"
             />
           </div>
 
-          {/* SEND Button */}
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-2.5 bg-white hover:bg-stone-50 text-[#4D2A00] font-serif font-semibold text-xs tracking-[0.2em] rounded-md shadow transition-all duration-200 uppercase cursor-pointer border border-[#F4D375] active:scale-[0.99] disabled:opacity-50"
+            className="w-full h-10 bg-[#E9C763] hover:bg-[#DFBC54] active:scale-[0.98] text-[#562826] font-body font-medium text-xs rounded-lg transition-[background-color,transform] duration-150 cursor-pointer disabled:opacity-50"
           >
-            {isSubmitting ? "Sending..." : "SEND"}
+            {isSubmitting ? "Mengirim..." : "Kirim Ucapan"}
           </button>
 
           {submitted && (
-            <p className="text-[11px] text-emerald-800 text-center font-medium font-serif italic">
-              Terima kasih atas doa dan ucapan terbaik Anda!
+            <p className="font-body text-xs text-[#E9C763] text-center">
+              Terima kasih atas doa dan ucapan Anda.
             </p>
           )}
         </form>
       </RevealOnScroll>
 
-      {/* Message Feed Container with Scrollbar */}
-      <RevealOnScroll direction="up" delay={0.3} className="mt-8">
-        <div className="max-w-[380px] mx-auto bg-[#FFFDF6]/80 backdrop-blur-sm rounded-xl p-4 border border-[#F4D375] shadow-inner">
-          <div className="max-h-[360px] overflow-y-auto pr-2 space-y-4 text-left divide-y divide-[#E0BD50]/40">
+      {/* Message Feed */}
+      <RevealOnScroll delay={0.12} className="mt-8">
+        <div className="max-w-[360px] mx-auto bg-[#FFFDEE] rounded-2xl p-4 border border-[#E9C763]/35">
+          <div className="max-h-[360px] overflow-y-auto pr-2 space-y-4 text-left divide-y divide-[#562826]/10">
             {comments.map((c, i) => (
-              <div key={c.id} className={i !== 0 ? "pt-3.5" : ""}>
-                <h4 className="font-serif font-bold text-sm text-[#4D2A00] tracking-wide">
-                  {c.name}
-                </h4>
-                <p className="text-xs text-[#664010] mt-1 leading-relaxed whitespace-pre-wrap font-sans">
+              <div key={c.id} className={i !== 0 ? "pt-4" : ""}>
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="font-body font-medium text-sm text-[#562826]">
+                    {c.name}
+                  </h4>
+                  <span className="font-body text-[11px] text-[#7A4B49] bg-[#F7F3DD] px-2 py-0.5 rounded-md border border-[#562826]/10">
+                    {c.attendance}
+                  </span>
+                </div>
+                <p className="font-body text-sm text-[#562826]/90 mt-1.5 leading-relaxed whitespace-pre-wrap">
                   {c.message}
                 </p>
-                <span className="text-[10px] text-[#7A5424] italic mt-1.5 block font-mono">
+                <span className="font-mono text-[11px] text-[#966A68] mt-2 block tabular-nums">
                   {c.timestamp}
                 </span>
               </div>

@@ -4,12 +4,15 @@ import React from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
 import { MailOpen } from "lucide-react";
+import { GununganMark } from "./WayangOrnaments";
 
 interface CoverModalProps {
   isOpen: boolean;
   onOpen: () => void;
   guestName: string;
 }
+
+const slowEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function CoverModal({
   isOpen,
@@ -22,96 +25,91 @@ export default function CoverModal({
         <motion.div
           initial={{ y: 0, opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
-          transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1202]"
+          transition={{ duration: 1.2, ease: slowEase }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#3A1A19]"
         >
-          {/* Mobile centered frame */}
-          <div className="relative w-full max-w-[500px] h-full flex flex-col justify-between overflow-hidden shadow-2xl bg-[#FFFDF6]">
-            {/* Background image with soft romantic tint & gradient overlay for high contrast */}
+          <div className="relative w-full max-w-[480px] h-full flex flex-col justify-between overflow-hidden bg-[#562826] border-x border-[#E9C763]/25">
+            {/* Couple photo with maroon veil */}
             <div className="absolute inset-0 z-0">
               <Image
                 src="/new_photos/1.jpg"
-                alt="Cover Background"
+                alt="Yuvan dan Safira"
                 fill
                 priority
-                sizes="(max-width: 500px) 100vw, 500px"
-                className="object-cover object-center"
+                sizes="(max-width: 480px) 100vw, 480px"
+                className="object-cover object-center opacity-35"
               />
-              {/* Contrast overlay: gradient yang membuat tulisan di tengah dan bawah sangat terbaca */}
-              <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/55 to-black/75" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#562826]/75 via-[#562826]/70 to-[#3A1A19]/95" />
             </div>
 
-            {/* Top floral ornament */}
+            {/* Inner gold hairline frame */}
+            <div className="pointer-events-none absolute inset-4 z-10 border border-[#E9C763]/25 rounded-2xl" />
+
+            {/* Top ornament */}
             <motion.div
-              initial={{ opacity: 0, y: -30 }}
+              initial={{ opacity: 0, y: -18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.2 }}
-              className="relative z-10 w-full pt-6 flex justify-center"
+              transition={{ duration: 1.3, delay: 0.15, ease: slowEase }}
+              className="relative z-10 w-full pt-8 flex flex-col items-center"
             >
               <Image
                 src="/2025/06/Lampu-a-768x660.png"
                 alt="Ornamen Lampu"
-                width={200}
-                height={160}
+                width={160}
+                height={138}
                 priority
-                className="w-40 drop-shadow-md"
+                className="w-28 opacity-90"
               />
             </motion.div>
 
-            {/* Middle text (Bride & Groom) */}
-            <div className="relative z-10 px-6 text-center text-white">
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                className="text-xs uppercase tracking-[0.3em] font-semibold text-[#F9E6A8] mb-2 drop-shadow-md"
-              >
-                The Wedding Of
-              </motion.p>
-
-              <motion.h1
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1, delay: 0.6 }}
-                className="font-script text-6xl md:text-7xl text-[#FFFDF6] drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)] leading-tight"
-              >
-                Yuvan & Safira
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.8 }}
-                className="font-subtitle text-lg text-[#F9E6A8] mt-2 font-medium tracking-wide drop-shadow-md"
-              >
-                Minggu, 31 Januari 2027
-              </motion.p>
-            </div>
-
-            {/* Bottom Invitation card & CTA */}
+            {/* Center: Gunungan + Couple Names in Julietta Messie */}
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 1 }}
+              transition={{ duration: 1.4, delay: 0.45, ease: slowEase }}
+              className="relative z-10 px-8 text-center"
+            >
+              <div className="flex justify-center mb-4">
+                <GununganMark className="w-11 h-16 text-[#E9C763]" />
+              </div>
+
+              <p className="font-elegant text-base text-[#E9C763] tracking-normal mb-2">
+                The Wedding of
+              </p>
+
+              <h1 className="font-script text-6xl text-[#FFFDEE] leading-tight font-normal">
+                Yuvan &amp; Safira
+              </h1>
+
+              <p className="font-body text-sm text-[#E9C763]/90 mt-3 font-normal">
+                Minggu, 31 Januari 2027
+              </p>
+            </motion.div>
+
+            {/* Bottom Guest Card & CTA */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.4, delay: 0.8, ease: slowEase }}
               className="relative z-10 px-8 pb-12 text-center"
             >
-              <div className="bg-[#FFFDF6]/95 backdrop-blur-md rounded-2xl p-5 border border-[#F2A900]/40 shadow-2xl mb-6">
-                <p className="text-[11px] uppercase tracking-wider text-[#7A5424] mb-1 font-medium">
-                  Kepada Yth. Bapak/Ibu/Saudara/i:
+              <div className="bg-[#FFFDEE] rounded-2xl p-5 border border-[#E9C763]/40 mb-5">
+                <p className="font-body text-xs text-[#7A4B49] mb-1">
+                  Kepada Yth. Bapak/Ibu/Saudara/i
                 </p>
-                <h3 className="font-serif text-2xl font-bold text-[#4D2A00] tracking-wide my-1 capitalize">
+                <h2 className="font-elegant text-2xl font-medium text-[#562826] my-1 capitalize">
                   {guestName}
-                </h3>
-                <p className="text-[10px] text-[#7A5424] italic mt-1">
-                  *Mohon maaf bila ada kesalahan penulisan nama/gelar
+                </h2>
+                <p className="font-body text-xs text-[#7A4B49]/85 mt-1">
+                  Mohon maaf apabila ada kesalahan penulisan nama atau gelar
                 </p>
               </div>
 
               <button
                 onClick={onOpen}
-                className="group inline-flex items-center gap-2.5 px-8 py-3.5 bg-gradient-to-r from-[#F2A900] to-[#CC6F00] hover:brightness-110 text-[#2B1700] rounded-full font-bold text-sm shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer border border-[#FFFDF6]/60"
+                className="inline-flex items-center justify-center gap-2 h-11 px-6 bg-[#E9C763] hover:bg-[#DFBC54] active:scale-[0.98] text-[#562826] rounded-lg font-body font-medium text-sm transition-[background-color,transform] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C763]"
               >
-                <MailOpen className="w-4 h-4 transition-transform group-hover:rotate-12 text-[#2B1700]" />
+                <MailOpen className="w-4 h-4" strokeWidth={1.5} />
                 <span>Buka Undangan</span>
               </button>
             </motion.div>

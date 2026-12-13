@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const southernAire = localFont({
-  src: "../public/fonts/SouthernAire_Personal_Use_Only.ttf",
-  variable: "--font-southernaire",
-  display: "swap",
-});
-
-const nightStillComes = localFont({
-  src: "../public/fonts/NightStillComes_mine_final_sample.otf",
-  variable: "--font-nightstill",
+const juliettaMessie = localFont({
+  src: "../public/fonts/Julietta-Messie-Demo.otf",
+  variable: "--font-julietta",
   display: "swap",
 });
 
@@ -20,9 +15,22 @@ const cormorant = localFont({
   display: "swap",
 });
 
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-sans-body",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "The Wedding of Yuvan & Safira",
-  description: "Undangan Pernikahan Yuvan & Safira - 31 Januari 2027",
+  description:
+    "Undangan Pernikahan Yuvan Adika Putra & Safira Tiara Putri — Minggu, 31 Januari 2027",
+  openGraph: {
+    title: "The Wedding of Yuvan & Safira",
+    description: "Minggu, 31 Januari 2027 — Wates, Kediri",
+    images: ["/new_photos/1.jpg"],
+  },
 };
 
 export default function RootLayout({
@@ -33,9 +41,9 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${southernAire.variable} ${nightStillComes.variable} ${cormorant.variable}`}
+      className={`${juliettaMessie.variable} ${cormorant.variable} ${plusJakarta.variable}`}
     >
-      <body className="bg-[#1E1202] text-[#4D2A00] antialiased selection:bg-[#F2A900] selection:text-[#4D2A00]">
+      <body className="bg-[#3A1A19] text-[#562826] font-body antialiased selection:bg-[#E9C763]/40 selection:text-[#562826]">
         {children}
       </body>
     </html>

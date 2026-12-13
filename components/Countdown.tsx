@@ -11,7 +11,7 @@ export default function Countdown() {
   });
 
   useEffect(() => {
-    const targetDate = new Date("2027-01-31T09:00:00+07:00").getTime();
+    const targetDate = new Date("2027-01-31T08:00:00+07:00").getTime();
 
     const calculateTime = () => {
       const now = new Date().getTime();
@@ -42,16 +42,16 @@ export default function Countdown() {
   ];
 
   return (
-    <div className="grid grid-cols-4 gap-2.5 max-w-[340px] mx-auto my-6">
-      {items.map((item, idx) => (
+    <div className="grid grid-cols-4 gap-3 max-w-[340px] mx-auto my-6">
+      {items.map((item) => (
         <div
-          key={idx}
-          className="bg-[#F9E6A8]/90 backdrop-blur-sm border border-[#F4D375] rounded-2xl p-2.5 text-center shadow-sm"
+          key={item.label}
+          className="bg-[#F7F3DD] border border-[#562826]/12 rounded-xl py-3 px-2 text-center"
         >
-          <span className="block font-serif text-2xl font-bold text-[#4D2A00] leading-none">
+          <span className="block font-elegant text-2xl font-medium text-[#562826] leading-none tabular-nums">
             {String(item.value).padStart(2, "0")}
           </span>
-          <span className="text-[10px] uppercase tracking-wider text-[#7A5424] mt-1.5 block font-medium">
+          <span className="font-body text-xs text-[#7A4B49] mt-2 block">
             {item.label}
           </span>
         </div>

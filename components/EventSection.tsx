@@ -1,14 +1,13 @@
 "use client";
 
 import React from "react";
-import { Calendar, Clock, MapPin, Navigation } from "lucide-react";
+import { Calendar, Clock, Navigation } from "lucide-react";
 import RevealOnScroll from "./RevealOnScroll";
 
 const MAP_URL = "https://maps.app.goo.gl/TvrqxtSGo73abqH18?g_st=aw";
-const VENUE_NAME = "Gedung Serbaguna Sumberagung Wates";
+const VENUE_NAME = "Gedung Balai Desa Sumberagung";
+const VENUE_AREA = "Kec. Wates, Kab. Kediri";
 
-// File fisik: public/elementor/maps.png -> URL: /elementor/maps.png
-// NEXT_PUBLIC_BASE_PATH (opsional) dipakai jika app di-deploy di subfolder.
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const MAP_IMAGE = `${BASE_PATH}/elementor/maps.png`;
 
@@ -16,120 +15,135 @@ export default function EventSection() {
   return (
     <section
       id="event"
-      className="relative px-6 py-12 text-center overflow-hidden bg-[#FFFDF6]"
+      className="relative px-6 py-14 text-center overflow-hidden bg-[#FFFDEE]"
     >
-      <RevealOnScroll direction="down" delay={0.1}>
-        <span className="text-[10px] uppercase tracking-[0.25em] text-[#7A5424] font-semibold">
-          Waktu & Lokasi
-        </span>
-        <h2 className="font-serif text-3xl font-bold text-[#4D2A00] mt-1 mb-6">
+      <RevealOnScroll delay={0}>
+        <p className="font-body text-xs text-[#7A4B49] mb-1">Waktu dan Lokasi</p>
+        <h2 className="font-elegant text-3xl font-medium text-[#562826] mb-6">
           Rangkaian Acara
         </h2>
+
+        {/* Printed-card inspired date emblem */}
+        <div className="max-w-[340px] mx-auto mb-8 py-4 border-y border-[#562826]/15 grid grid-cols-3 items-center gap-2">
+          <div className="text-center">
+            <p className="font-body text-xs text-[#7A4B49]">Akad Nikah</p>
+            <p className="font-body text-xs font-medium text-[#562826] tabular-nums mt-0.5">
+              08.00 – 10.00
+            </p>
+          </div>
+          <div className="border-x border-[#562826]/15 px-2">
+            <p className="font-body text-xs text-[#7A4B49]">Minggu</p>
+            <p className="font-elegant text-4xl font-medium text-[#562826] leading-none my-1 tabular-nums">
+              31
+            </p>
+            <p className="font-body text-xs text-[#7A4B49] tabular-nums">
+              Januari 2027
+            </p>
+          </div>
+          <div className="text-center">
+            <p className="font-body text-xs text-[#7A4B49]">Resepsi</p>
+            <p className="font-body text-xs font-medium text-[#562826] tabular-nums mt-0.5">
+              12.00 – 15.00
+            </p>
+          </div>
+        </div>
       </RevealOnScroll>
 
-      {/* Peta statis + tombol navigasi (di luar card) */}
-      <RevealOnScroll direction="up" delay={0.15} className="mb-8">
+      {/* Static Map + Directions */}
+      <RevealOnScroll delay={0.06} className="mb-8">
         <div className="max-w-[360px] mx-auto">
           <a
             href={MAP_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Buka ${VENUE_NAME} di Google Maps`}
-            className="group/map block relative rounded-2xl overflow-hidden border border-[#F4D375] shadow-md"
+            className="block relative rounded-2xl overflow-hidden border border-[#562826]/15 bg-[#F7F3DD]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={MAP_IMAGE}
               alt={`Peta lokasi ${VENUE_NAME}`}
               loading="lazy"
-              className="w-full h-auto block transition-transform duration-500 group-hover/map:scale-105"
+              className="w-full h-auto block"
             />
-            <div className="absolute inset-0 bg-[#F2A900]/0 group-hover/map:bg-[#F2A900]/10 transition-colors" />
           </a>
 
-          <p className="mt-3 text-l font-semibold text-[#3D2100]">
+          <p className="mt-4 font-elegant text-lg font-medium text-[#562826]">
             {VENUE_NAME}
+          </p>
+          <p className="font-body text-xs text-[#7A4B49] mt-0.5">
+            {VENUE_AREA}
           </p>
 
           <a
             href={MAP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 mt-3 px-6 py-2.5 bg-gradient-to-r from-[#F2A900] to-[#CC6F00] hover:opacity-95 text-[#2B1700] rounded-full text-xs font-semibold shadow-md transition-transform hover:scale-105 active:scale-95"
+            className="inline-flex items-center justify-center gap-2 mt-4 h-10 px-5 bg-[#562826] hover:bg-[#461F1D] active:scale-[0.98] text-[#FFFDEE] rounded-lg font-body text-xs font-medium transition-[background-color,transform] duration-150"
           >
-            <Navigation className="w-3.5 h-3.5" />
+            <Navigation className="w-4 h-4 text-[#E9C763]" strokeWidth={1.5} />
             <span>Buka di Google Maps</span>
           </a>
         </div>
       </RevealOnScroll>
 
-      {/* Card Akad */}
-      <RevealOnScroll direction="up" delay={0.2} className="mb-6">
-        <div className="bg-[#F9E6A8]/90 backdrop-blur-sm rounded-3xl p-6 border border-[#F4D375] shadow-md max-w-[360px] mx-auto relative overflow-hidden group hover:shadow-xl transition-shadow">
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#F2A900] via-[#E0BD50] to-[#F2A900]" />
+      {/* Event Cards */}
+      <div className="space-y-4 max-w-[360px] mx-auto">
+        <RevealOnScroll delay={0.1}>
+          <div className="bg-[#F7F3DD] rounded-2xl p-6 border border-[#562826]/12 text-center">
+            <h3 className="font-elegant text-2xl font-medium text-[#562826]">
+              Akad Nikah
+            </h3>
+            <p className="font-body text-xs text-[#7A4B49] mt-1 mb-4">
+              Pemberkatan dan Ijab Kabul
+            </p>
 
-          <h3 className="font-serif text-xl font-bold text-[#4D2A00] mb-1">
-            Akad Nikah
-          </h3>
-          <p className="text-xs text-[#7A5424] mb-4 font-medium">
-            Pemberkatan / Akad
-          </p>
-
-          <div className="space-y-3 text-s text-[#4D2A00]">
-            <div className="flex items-center justify-center gap-2">
-              <Calendar className="w-4 h-4 text-[#F2A900]" />
-              <span className="font-semibold">Minggu, 31 Januari 2027</span>
-            </div>
-            <div className="flex items-center justify-center gap-2">
-              <Clock className="w-4 h-4 text-[#F2A900]" />
-              <span>08:00 WIB – 10:00 WIB</span>
-            </div>
-          </div>
-        </div>
-      </RevealOnScroll>
-
-      {/* Card Resepsi */}
-      <RevealOnScroll direction="up" delay={0.3}>
-        <div className="bg-[#F9E6A8]/90 backdrop-blur-sm rounded-3xl p-6 border border-[#F4D375] shadow-md max-w-[360px] mx-auto relative overflow-hidden group hover:shadow-xl transition-shadow">
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#F2A900] via-[#E0BD50] to-[#F2A900]" />
-
-          <h3 className="font-serif text-xl font-bold text-[#4D2A00] mb-1">
-            Resepsi Pernikahan
-          </h3>
-          <p className="text-xs text-[#7A5424] mb-4 font-medium">
-            Walimatul &apos;Ursy
-          </p>
-
-          <div className="space-y-3 text-l text-[#4D2A00]">
-            <div className="flex items-center justify-center gap-2">
-              <Calendar className="w-4 h-4 text-[#F2A900]" />
-              <span className="font-semibold">Minggu, 31 Januari 2027</span>
-            </div>
-
-            {/* Rundown Resepsi */}
-            <div className="text-left bg-white/60 rounded-2xl px-4 py-3 space-y-1.5 border border-[#F4D375]">
-              <div className="flex justify-between gap-2">
-                <span className="text-[#7A5424] font-medium whitespace-nowrap">
-                  12.00 – 13.00
-                </span>
-                <span className="text-[#4D2A00]">Sesi Pertama</span>
+            <div className="space-y-2 font-body text-sm text-[#562826]">
+              <div className="flex items-center justify-center gap-2">
+                <Calendar className="w-4 h-4 text-[#7A4B49]" strokeWidth={1.5} />
+                <span className="font-medium">Minggu, 31 Januari 2027</span>
               </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-[#7A5424] font-medium whitespace-nowrap">
-                  13.00 – 14.00
-                </span>
-                <span className="text-[#4D2A00]">Sesi Kedua</span>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-[#7A5424] font-medium whitespace-nowrap">
-                  14.00 – 15.00
-                </span>
-                <span className="text-[#4D2A00]">Sesi Ketiga</span>
+              <div className="flex items-center justify-center gap-2 tabular-nums">
+                <Clock className="w-4 h-4 text-[#7A4B49]" strokeWidth={1.5} />
+                <span>08.00 – 10.00 WIB</span>
               </div>
             </div>
           </div>
-        </div>
-      </RevealOnScroll>
+        </RevealOnScroll>
+
+        <RevealOnScroll delay={0.14}>
+          <div className="bg-[#F7F3DD] rounded-2xl p-6 border border-[#562826]/12 text-center">
+            <h3 className="font-elegant text-2xl font-medium text-[#562826]">
+              Resepsi Pernikahan
+            </h3>
+            <p className="font-body text-xs text-[#7A4B49] mt-1 mb-4">
+              Walimatul &rsquo;Ursy
+            </p>
+
+            <div className="space-y-3 font-body text-sm text-[#562826]">
+              <div className="flex items-center justify-center gap-2">
+                <Calendar className="w-4 h-4 text-[#7A4B49]" strokeWidth={1.5} />
+                <span className="font-medium">Minggu, 31 Januari 2027</span>
+              </div>
+
+              <div className="text-left bg-[#FFFDEE] rounded-xl px-4 py-3 space-y-2 border border-[#562826]/10 text-xs">
+                <div className="flex justify-between gap-2 tabular-nums">
+                  <span className="text-[#7A4B49] font-medium">12.00 – 13.00 WIB</span>
+                  <span className="text-[#562826]">Sesi Pertama</span>
+                </div>
+                <div className="flex justify-between gap-2 tabular-nums">
+                  <span className="text-[#7A4B49] font-medium">13.00 – 14.00 WIB</span>
+                  <span className="text-[#562826]">Sesi Kedua</span>
+                </div>
+                <div className="flex justify-between gap-2 tabular-nums">
+                  <span className="text-[#7A4B49] font-medium">14.00 – 15.00 WIB</span>
+                  <span className="text-[#562826]">Sesi Ketiga</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </RevealOnScroll>
+      </div>
     </section>
   );
 }

@@ -13,11 +13,11 @@ export default function BottomNav() {
   const [activeTab, setActiveTab] = useState("home");
 
   const navItems: NavItem[] = [
-    { id: "home", label: "Home", icon: <Home className="w-5 h-5" /> },
-    { id: "couple", label: "Couple", icon: <Users className="w-5 h-5" /> },
-    { id: "event", label: "Event", icon: <Calendar className="w-5 h-5" /> },
-    { id: "gift", label: "Gift", icon: <Gift className="w-5 h-5" /> },
-    { id: "rsvp", label: "Ucapan", icon: <MessageSquareText className="w-5 h-5" /> },
+    { id: "home", label: "Beranda", icon: <Home className="w-[18px] h-[18px]" strokeWidth={1.5} /> },
+    { id: "couple", label: "Mempelai", icon: <Users className="w-[18px] h-[18px]" strokeWidth={1.5} /> },
+    { id: "event", label: "Acara", icon: <Calendar className="w-[18px] h-[18px]" strokeWidth={1.5} /> },
+    { id: "gift", label: "Hadiah", icon: <Gift className="w-[18px] h-[18px]" strokeWidth={1.5} /> },
+    { id: "rsvp", label: "Ucapan", icon: <MessageSquareText className="w-[18px] h-[18px]" strokeWidth={1.5} /> },
   ];
 
   const scrollToSection = (id: string) => {
@@ -28,7 +28,6 @@ export default function BottomNav() {
     }
   };
 
-  // Observe active section on scroll
   useEffect(() => {
     const handleScroll = () => {
       const sectionIds = ["home", "couple", "event", "gift", "rsvp"];
@@ -47,33 +46,30 @@ export default function BottomNav() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-[#FFFDF6]/95 backdrop-blur-md border-t border-[#E0BD50]/60 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] px-2 py-2">
-      <div className="grid grid-cols-5 items-center">
+    <nav
+      aria-label="Navigasi undangan"
+      className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-[#FFFDEE]/95 backdrop-blur-sm border-t border-[#562826]/12 px-2 py-2"
+    >
+      <div className="grid grid-cols-5 items-center gap-1">
         {navItems.map((item) => {
           const isActive = activeTab === item.id;
           return (
             <button
               key={item.id}
               onClick={() => scrollToSection(item.id)}
-              className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all duration-200 cursor-pointer ${
+              className={`flex flex-col items-center justify-center py-1.5 rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#562826] ${
                 isActive
-                  ? "text-[#4D2A00] font-bold scale-105"
-                  : "text-[#7A5424] hover:text-[#4D2A00]"
+                  ? "bg-[#562826]/8 text-[#562826] font-medium"
+                  : "text-[#7A4B49] hover:text-[#562826]"
               }`}
             >
-              <div
-                className={`p-1 rounded-lg transition-colors ${
-                  isActive ? "bg-[#F2A900]/40 text-[#4D2A00]" : ""
-                }`}
-              >
-                {item.icon}
-              </div>
-              <span className="text-[10px] mt-0.5 tracking-tight font-medium">
+              {item.icon}
+              <span className="font-body text-[11px] mt-1 leading-none">
                 {item.label}
               </span>
             </button>
@@ -83,4 +79,3 @@ export default function BottomNav() {
     </nav>
   );
 }
-

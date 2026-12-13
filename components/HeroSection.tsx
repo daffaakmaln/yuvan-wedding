@@ -4,61 +4,96 @@ import React from "react";
 import Image from "next/image";
 import RevealOnScroll from "./RevealOnScroll";
 import Countdown from "./Countdown";
+import { GununganMark, WayangDivider } from "./WayangOrnaments";
 
 export default function HeroSection() {
   return (
-    <section id="home" className="relative px-6 py-16 text-center overflow-hidden bg-[#FFFDF6]">
-      {/* Top chandelier ornament */}
-      <RevealOnScroll direction="down" delay={0.1}>
-        <div className="flex justify-center mb-4">
-          <Image
-            src="/2025/06/Lampu-a-768x660.png"
-            alt="Lampu Hias"
-            width={160}
-            height={130}
-            className="w-32 drop-shadow"
-          />
-        </div>
-      </RevealOnScroll>
+    <section
+      id="home"
+      className="relative px-6 py-14 text-center overflow-hidden bg-[#FFFDEE]"
+    >
+      {/* Background image */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <Image
+          src="/herosection22.png"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 480px) 100vw, 480px"
+          className="object-cover object-center"
+        />
+      </div>
 
-      {/* Greeting text */}
-      <RevealOnScroll direction="zoom" delay={0.2}>
-        <p className="font-serif italic text-sm text-[#4D2A00] mb-2 font-semibold tracking-wide">
-          Assalamu’alaikum Warahmatullahi Wabarakatuh
-        </p>
-        <p className="text-xs text-[#7A5424] leading-relaxed max-w-[340px] mx-auto mb-6">
-          Dengan memohon rahmat dan ridho Allah SWT, Kami Mengundang
-          Bapak/Ibu/Saudara/i, untuk menghadiri acara pernikahan kami:
-        </p>
-      </RevealOnScroll>
+      <div className="relative z-10">
+        {/* Top chandelier ornament */}
+        <RevealOnScroll delay={0}>
+          <div className="flex justify-center mb-4">
+            <Image
+              src="/2025/06/Lampu-a-768x660.png"
+              alt="Lampu Hias"
+              width={160}
+              height={138}
+              className="w-28 opacity-90"
+            />
+          </div>
+        </RevealOnScroll>
 
-      {/* Big Title */}
-      <RevealOnScroll direction="up" delay={0.3}>
-        <h1 className="font-script text-6xl text-[#4D2A00] my-2 drop-shadow-sm">
-          Yuvan & Safira
-        </h1>
-        <p className="font-subtitle text-base text-[#664010] tracking-wider font-semibold">
-          Minggu, 31 Januari 2027
-        </p>
-      </RevealOnScroll>
+        {/* Greeting & Q.S. Ar-Rum : 21 */}
+        <RevealOnScroll delay={0.05}>
+          <p className="font-elegant text-lg text-[#562826] font-medium mb-3">
+            Assalamu&rsquo;alaikum Warahmatullahi Wabarakatuh
+          </p>
+          <p className="font-body text-sm text-[#7A4B49] leading-relaxed max-w-[360px] mx-auto mb-6">
+            Dengan memohon rahmat dan ridho Allah SWT, kami mengundang
+            Bapak/Ibu/Saudara/i untuk menghadiri pernikahan putra-putri kami.
+          </p>
+        </RevealOnScroll>
 
-      {/* Countdown Timer */}
-      <RevealOnScroll direction="up" delay={0.4}>
-        <Countdown />
-      </RevealOnScroll>
+        {/* Couple Names in Julietta Messie */}
+        <RevealOnScroll delay={0.1}>
+          <div className="flex justify-center mb-3">
+            <GununganMark className="w-8 h-12 text-[#B89434]" />
+          </div>
+          <h1 className="font-script text-6xl text-[#562826] font-normal leading-tight my-2">
+            Yuvan &amp; Safira
+          </h1>
+          <p className="font-body text-sm text-[#7A4B49] font-medium mt-2">
+            Minggu, 31 Januari 2027
+          </p>
+        </RevealOnScroll>
 
-      {/* White peacock / floral divider */}
-      <RevealOnScroll direction="zoom" delay={0.5}>
-        <div className="flex justify-center mt-6">
-          <Image
-            src="/2025/06/Merak-Putih-768x570.png"
-            alt="Merak Putih"
-            width={180}
-            height={120}
-            className="w-36 opacity-90 drop-shadow-sm"
-          />
-        </div>
-      </RevealOnScroll>
+        {/* Countdown Timer */}
+        <RevealOnScroll delay={0.15}>
+          <Countdown />
+        </RevealOnScroll>
+
+        {/* Quote Ar-Rum : 21 from printed invitation */}
+        <RevealOnScroll delay={0.2}>
+          <WayangDivider />
+          <p className="font-body text-xs text-[#7A4B49] leading-relaxed max-w-[340px] mx-auto">
+            &ldquo;Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia
+            menciptakan pasangan-pasangan untukmu dari jenismu sendiri agar kamu
+            merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa cinta
+            dan kasih sayang.&rdquo;
+          </p>
+          <p className="font-body text-xs text-[#562826] font-medium mt-2">
+            Q.S. Ar-Rum: 21
+          </p>
+        </RevealOnScroll>
+
+        {/* White peacock ornament */}
+        <RevealOnScroll delay={0.22}>
+          <div className="flex justify-center mt-8">
+            <Image
+              src="/2025/06/Merak-Putih-768x570.png"
+              alt="Merak Putih"
+              width={180}
+              height={134}
+              className="w-32 opacity-90"
+            />
+          </div>
+        </RevealOnScroll>
+      </div>
     </section>
   );
 }

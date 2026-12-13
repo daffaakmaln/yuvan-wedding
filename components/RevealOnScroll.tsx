@@ -12,51 +12,37 @@ interface RevealProps {
 
 export default function RevealOnScroll({
   children,
-  delay = 0.2,
+  delay = 0,
   direction = "up",
   className = "",
 }: RevealProps) {
   const getInitial = () => {
     switch (direction) {
-      case "up":
-        return { opacity: 0, y: 40 };
       case "down":
-        return { opacity: 0, y: -40 };
+        return { opacity: 0, y: -20 };
       case "left":
-        return { opacity: 0, x: -40 };
+        return { opacity: 0, x: -24 };
       case "right":
-        return { opacity: 0, x: 40 };
+        return { opacity: 0, x: 24 };
       case "zoom":
-        return { opacity: 0, scale: 0.85 };
-      default:
+        return { opacity: 0, scale: 0.94 };
+      case "none":
         return { opacity: 0 };
-    }
-  };
-
-  const getAnimate = () => {
-    switch (direction) {
       case "up":
-      case "down":
-        return { opacity: 1, y: 0 };
-      case "left":
-      case "right":
-        return { opacity: 1, x: 0 };
-      case "zoom":
-        return { opacity: 1, scale: 1 };
       default:
-        return { opacity: 1 };
+        return { opacity: 0, y: 24 };
     }
   };
 
   return (
     <motion.div
       initial={getInitial()}
-      whileInView={getAnimate()}
-      viewport={{ once: true, margin: "-50px" }}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{
-        duration: 0.9,
-        delay,
-        ease: [0.25, 0.1, 0.25, 1],
+        duration: 1.35,
+        delay: Math.min(delay, 0.5),
+        ease: [0.22, 1, 0.36, 1],
       }}
       className={className}
     >
@@ -64,4 +50,3 @@ export default function RevealOnScroll({
     </motion.div>
   );
 }
-

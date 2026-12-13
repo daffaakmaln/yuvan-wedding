@@ -6,43 +6,51 @@ import RevealOnScroll from "./RevealOnScroll";
 
 export default function FooterSection() {
   return (
-    <footer className="relative pt-12 pb-16 text-center overflow-hidden bg-[#FFFDF6]">
-      <div className="px-6">
-        <RevealOnScroll direction="zoom" delay={0.1}>
-          <p className="text-xs text-[#664010] leading-relaxed max-w-[320px] mx-auto mb-6">
-            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
-            Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada
-            kedua mempelai.
-          </p>
+    <footer className="relative w-full text-center overflow-hidden bg-[#FFFDEE]">
+      {/* Wayang penutup menentukan tinggi penuh footer sesuai panjang gambar */}
+      <Image
+        src="/footer.png"
+        alt="Ornamen Wayang Penutup"
+        width={960}
+        height={1000}
+        sizes="(max-width: 480px) 100vw, 480px"
+        className="w-full h-auto block pointer-events-none select-none"
+      />
 
-          <p className="text-xs text-[#7A5424] mb-8 italic">
-            Wassalamu’alaikum Warahmatullahi Wabarakatuh
-          </p>
-        </RevealOnScroll>
-
-        <RevealOnScroll direction="up" delay={0.2}>
-          <p className="text-[11px] tracking-wider uppercase text-[#7A5424] font-semibold mb-1">
-            Kami Yang Berbahagia
-          </p>
-          <h2 className="font-script text-5xl text-[#4D2A00] mb-8">
-            Yuvan & Safira
-          </h2>
-        </RevealOnScroll>
-      </div>
-
-      {/* Bunga penutup ornament full width */}
-      <RevealOnScroll direction="up" delay={0.3} className="w-full">
-        <div className="relative w-full -mb-16 pointer-events-none">
-          <Image
-            src="/2025/06/Bunga-Penutup-Florist-08-768x430.png"
-            alt="Bunga Penutup"
-            width={768}
-            height={430}
-            sizes="(max-width: 480px) 100vw, 480px"
-            className="w-full h-auto drop-shadow-sm object-cover"
+      {/* Text block agak ke atas dengan container radial gradient lebar agar tidak terpotong */}
+      <div className="absolute inset-0 z-10 flex items-start justify-center px-3 pt-8">
+        <div className="relative w-full max-w-[440px] mx-auto px-8 py-14">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10"
+            style={{
+              background:
+                "radial-gradient(ellipse 68% 62% at 50% 50%, rgba(255, 253, 238, 0.94) 0%, rgba(255, 253, 238, 0.75) 45%, rgba(255, 253, 238, 0) 74%)",
+            }}
           />
+
+          <RevealOnScroll delay={0}>
+            <p className="font-body text-sm text-[#562826] leading-relaxed max-w-[320px] mx-auto mb-5">
+              Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+              Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada
+              kedua mempelai.
+            </p>
+
+            <p className="font-elegant text-base font-medium text-[#562826] mb-8">
+              Wassalamu&rsquo;alaikum Warahmatullahi Wabarakatuh
+            </p>
+          </RevealOnScroll>
+
+          <RevealOnScroll delay={0.08}>
+            <p className="font-body text-xs text-[#7A4B49] mb-2">
+              Kami yang berbahagia
+            </p>
+            <h2 className="font-script text-5xl text-[#562826] font-normal leading-tight">
+              Yuvan &amp; Safira
+            </h2>
+          </RevealOnScroll>
         </div>
-      </RevealOnScroll>
+      </div>
     </footer>
   );
 }

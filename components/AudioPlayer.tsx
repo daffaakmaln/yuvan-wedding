@@ -22,20 +22,20 @@ export default function AudioPlayer({ isPlaying, onToggle }: AudioPlayerProps) {
 
   return (
     <>
-      <audio ref={audioRef} src="/audio/background.mp3" loop preload="auto" />
+      <audio ref={audioRef} src="/audio/background.mp3" loop preload="metadata" />
       <button
         onClick={onToggle}
-        aria-label="Toggle Audio"
-        className={`fixed z-40 bottom-20 right-6 md:right-[calc(50%-220px)] w-11 h-11 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 ${
+        aria-label={isPlaying ? "Jeda musik latar" : "Putar musik latar"}
+        className={`fixed z-40 bottom-20 right-4 md:right-[calc(50%-224px)] w-10 h-10 rounded-full flex items-center justify-center border transition-[background-color,color,transform] duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C763] ${
           isPlaying
-            ? "bg-[#F2A900] text-[#2B1700] ring-4 ring-[#F2A900]/40 animate-[spin_6s_linear_infinite]"
-            : "bg-white/95 text-[#4D2A00] ring-2 ring-[#F4D375]"
+            ? "bg-[#562826] text-[#E9C763] border-[#E9C763]/40 shadow-[0_4px_12px_rgba(0,0,0,0.12)]"
+            : "bg-[#FFFDEE] text-[#562826] border-[#562826]/15 shadow-[0_4px_12px_rgba(0,0,0,0.08)]"
         }`}
       >
         {isPlaying ? (
-          <Music className="w-5 h-5 animate-pulse" />
+          <Music className="w-4 h-4" strokeWidth={1.5} />
         ) : (
-          <VolumeX className="w-5 h-5" />
+          <VolumeX className="w-4 h-4" strokeWidth={1.5} />
         )}
       </button>
     </>
