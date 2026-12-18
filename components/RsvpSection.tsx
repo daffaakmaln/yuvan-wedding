@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import RevealOnScroll from "./RevealOnScroll";
 
@@ -23,7 +23,7 @@ const initialComments: Comment[] = [
   },
   {
     id: "2",
-    name: "Raka",
+    name: "Daffaakmal",
     attendance: "Hadir",
     message:
       "Selamat menempuh hidup baru, semoga langgeng, sakinah mawaddah warahmah, dan selalu diberi keberkahan.",
@@ -31,7 +31,7 @@ const initialComments: Comment[] = [
   },
   {
     id: "3",
-    name: "Nafine",
+    name: "Manuel",
     attendance: "Hadir",
     message:
       "Selamat menempuh hidup yang baru. Semoga dilancarkan sampai hari akad dan seluruh rangkaian acaranya.",
@@ -48,34 +48,79 @@ export default function RsvpSection() {
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    let active = true;
+    fetch("/api/rsvp")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (
+          active &&
+          json?.data &&
+          Array.isArray(json.data) &&
+          json.data.length > 0
+        ) {
+          setComments(json.data);
+        }
+      })
+      .catch(() => {
+        // Fallback ke initialComments jika API belum siap
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !message.trim()) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      const now = new Date();
-      const pad = (n: number) => String(n).padStart(2, "0");
-      const formattedTimestamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(
-        now.getDate(),
-      )} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    setErrorMsg(null);
 
-      const newComment: Comment = {
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const formattedTimestamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(
+      now.getDate(),
+    )} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+    const payload = {
+      name: name.trim(),
+      attendance,
+      message: message.trim(),
+      timestamp: formattedTimestamp,
+    };
+
+    try {
+      const res = await fetch("/api/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json.error || "Gagal mengirim ucapan.");
+      }
+
+      const savedComment: Comment = json.data ?? {
         id: Date.now().toString(),
-        name: name.trim(),
-        attendance,
-        message: message.trim(),
-        timestamp: formattedTimestamp,
+        ...payload,
       };
 
-      setComments([newComment, ...comments]);
+      setComments((prev) => [savedComment, ...prev]);
       setName("");
       setMessage("");
-      setIsSubmitting(false);
       setSubmitted(true);
       setTimeout(() => setSubmitted(false), 3000);
-    }, 300);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : "Terjadi kesalahan. Coba lagi.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -151,7 +196,7 @@ export default function RsvpSection() {
             >
               <option value="Hadir">Hadir</option>
               <option value="Tidak Hadir">Tidak Hadir</option>
-              <option value="Ragu-Ragu">Masih Ragu</option>
+              <option value="Ragu-Ragu">Insyaallah</option>
             </select>
           </div>
 
@@ -184,6 +229,11 @@ export default function RsvpSection() {
           {submitted && (
             <p className="font-body text-xs text-[#E9C763] text-center">
               Terima kasih atas doa dan ucapan Anda.
+            </p>
+          )}
+          {errorMsg && (
+            <p className="font-body text-xs text-red-300 text-center">
+              {errorMsg}
             </p>
           )}
         </form>
