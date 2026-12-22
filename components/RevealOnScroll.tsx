@@ -17,32 +17,39 @@ export default function RevealOnScroll({
   className = "",
 }: RevealProps) {
   const getInitial = () => {
+    const base = { opacity: 0, scale: 0.88, filter: "blur(4px)" };
     switch (direction) {
       case "down":
-        return { opacity: 0, y: -20 };
+        return { ...base, y: -16 };
       case "left":
-        return { opacity: 0, x: -24 };
+        return { ...base, x: -18 };
       case "right":
-        return { opacity: 0, x: 24 };
+        return { ...base, x: 18 };
       case "zoom":
-        return { opacity: 0, scale: 0.94 };
+        return { ...base, scale: 0.84 };
       case "none":
-        return { opacity: 0 };
+        return { opacity: 0, scale: 0.88, filter: "blur(4px)" };
       case "up":
       default:
-        return { opacity: 0, y: 24 };
+        return { ...base, y: 18 };
     }
   };
 
   return (
     <motion.div
       initial={getInitial()}
-      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      whileInView={{
+        opacity: 1,
+        x: 0,
+        y: 0,
+        scale: 1,
+        filter: "blur(0px)",
+      }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
-        duration: 1.35,
-        delay: Math.min(delay, 0.5),
-        ease: [0.22, 1, 0.36, 1],
+        duration: 1.5,
+        delay: Math.min(delay, 0.8),
+        ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
     >

@@ -4,6 +4,7 @@ import React, { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import CoverModal from "@/components/CoverModal";
+import BumperVideo from "@/components/BumperVideo";
 import AudioPlayer from "@/components/AudioPlayer";
 import BottomNav from "@/components/BottomNav";
 import HeroSection from "@/components/HeroSection";
@@ -26,11 +27,17 @@ function InvitationContent() {
   const guestName = decodeURIComponent(rawGuest).replace(/_/g, " ");
 
   const [isOpened, setIsOpened] = useState(false);
+  const [showBumper, setShowBumper] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
   const handleOpenInvitation = () => {
     setIsOpened(true);
+    setShowBumper(true);
     setIsPlaying(true);
+  };
+
+  const handleFinishBumper = () => {
+    setShowBumper(false);
   };
 
   const handleToggleAudio = () => {
@@ -58,14 +65,15 @@ function InvitationContent() {
           guestName={guestName}
         />
 
-        {isOpened && (
-          <>
-            <AudioPlayer isPlaying={isPlaying} onToggle={handleToggleAudio} />
-            <BottomNav />
-          </>
-        )}
+        <BumperVideo isVisible={showBumper} onFinish={handleFinishBumper} />
 
         {isOpened && (
+          <AudioPlayer isPlaying={isPlaying} onToggle={handleToggleAudio} />
+        )}
+
+        {isOpened && !showBumper && <BottomNav />}
+
+        {isOpened && !showBumper && (
           <div className="divide-y divide-[#562826]/10 pb-20">
             <HeroSection />
             <CoupleSection />

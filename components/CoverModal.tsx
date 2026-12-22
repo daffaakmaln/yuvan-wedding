@@ -25,7 +25,7 @@ export default function CoverModal({
         <motion.div
           initial={{ y: 0, opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
-          transition={{ duration: 1.2, ease: slowEase }}
+          transition={{ duration: 2.2, ease: slowEase }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#3A1A19]"
         >
           <div className="relative w-full max-w-[480px] h-full flex flex-col justify-between overflow-hidden bg-[#562826] border-x border-[#E9C763]/25">

@@ -10,17 +10,17 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative px-6 py-14 text-center overflow-hidden bg-[#FFFDEE]"
+      className="relative px-6 pt-14 pb-0 text-center overflow-hidden bg-[#FFFDEE]"
     >
       {/* Background image */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Image
-          src="/herosection22.png"
+          src="/background.png"
           alt=""
           fill
           priority
           sizes="(max-width: 480px) 100vw, 480px"
-          className="object-cover object-center"
+          className="object-cover object-center opacity-20"
         />
       </div>
 
@@ -41,7 +41,7 @@ export default function HeroSection() {
         {/* Greeting & Q.S. Ar-Rum : 21 */}
         <RevealOnScroll delay={0.05}>
           <p className="font-elegant text-lg text-[#562826] font-medium mb-3">
-            Assalamu&rsquo;alaikum Warahmatullahi Wabarakatuh
+            <b>Assalamu&rsquo;alaikum Warahmatullahi Wabarakatuh</b>
           </p>
           <p className="font-body text-sm text-[#7A4B49] leading-relaxed max-w-[360px] mx-auto mb-6">
             Dengan memohon rahmat dan ridho Allah SWT, kami mengundang
@@ -55,7 +55,7 @@ export default function HeroSection() {
             <GununganMark className="w-8 h-12 text-[#B89434]" />
           </div>
           <h1 className="font-script text-6xl text-[#562826] font-normal leading-tight my-2">
-            Yuvan &amp; Safira
+            <b>Yuvan &amp; Safira</b>
           </h1>
           <p className="font-body text-sm text-[#7A4B49] font-medium mt-2">
             Minggu, 31 Januari 2027
@@ -90,6 +90,28 @@ export default function HeroSection() {
               width={180}
               height={134}
               className="w-32 opacity-90"
+            />
+          </div>
+        </RevealOnScroll>
+
+        {/* Bottom Petal (z-10) & Wayang (z-20) full-width ornaments */}
+        <RevealOnScroll delay={0.28} className="relative -mx-6 mt-8">
+          <div className="relative w-full">
+            <Image
+              src="/petal.png"
+              alt="Ornamen Petal"
+              width={960}
+              height={400}
+              sizes="(max-width: 480px) 100vw, 480px"
+              className="relative z-10 w-full h-auto block pointer-events-none"
+            />
+            <Image
+              src="/wayang.png"
+              alt="Ornamen Wayang"
+              width={960}
+              height={400}
+              sizes="(max-width: 480px) 100vw, 480px"
+              className="absolute inset-x-0 bottom-0 z-20 w-full h-auto block pointer-events-none"
             />
           </div>
         </RevealOnScroll>
