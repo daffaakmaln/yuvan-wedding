@@ -46,7 +46,19 @@ export default function LoveStory() {
 
   return (
     <section className="relative px-6 py-14 text-center overflow-hidden bg-[#FFFDEE]">
-      <RevealOnScroll delay={0}>
+      {/* Background image */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <Image
+          src="/love.png"
+          alt=""
+          fill
+          sizes="(max-width: 480px) 100vw, 480px"
+          className="object-cover object-center"
+        />
+      </div>
+
+      <div className="relative z-10">
+        <RevealOnScroll delay={0}>
         <div className="flex justify-center mb-3">
           <Image
             src="/2025/06/kupu.gif"
@@ -126,6 +138,7 @@ export default function LoveStory() {
             </RevealOnScroll>
           );
         })}
+      </div>
       </div>
     </section>
   );

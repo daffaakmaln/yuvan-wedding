@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { motion } from "motion/react";
 import { Calendar, Clock, Navigation } from "lucide-react";
 import RevealOnScroll from "./RevealOnScroll";
 
@@ -63,18 +64,37 @@ export default function EventSection() {
           </div>
         </RevealOnScroll>
 
-        {/* Interactive Google Map + Directions */}
+        {/* Interactive Google Map + Outer Corner Frame + Directions */}
         <RevealOnScroll delay={0.06} className="mb-8">
           <div className="max-w-[360px] mx-auto">
-            <div className="relative w-full h-[240px] rounded-2xl overflow-hidden border border-[#E9C763]/35 bg-[#3A1A19]">
-              <iframe
-                title={`Peta lokasi ${VENUE_NAME}`}
-                src={MAP_EMBED_URL}
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full border-0"
-              />
+            <div className="relative w-full h-[240px]">
+              <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[#E9C763]/35 bg-[#3A1A19]">
+                <iframe
+                  title={`Peta lokasi ${VENUE_NAME}`}
+                  src={MAP_EMBED_URL}
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-full border-0"
+                />
+              </div>
+
+              <motion.div
+                aria-hidden="true"
+                initial={{ opacity: 0, scale: 1.04 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute -inset-3 z-10"
+              >
+                <Image
+                  src="/mapframe.png"
+                  alt=""
+                  fill
+                  sizes="384px"
+                  className="object-fill"
+                />
+              </motion.div>
             </div>
 
             <p className="mt-4 font-elegant text-lg font-medium text-[#FFFDEE]">
@@ -100,9 +120,57 @@ export default function EventSection() {
         </RevealOnScroll>
 
         {/* Event Cards */}
-        <div className="space-y-4 max-w-[360px] mx-auto">
+        <div className="space-y-8 max-w-[360px] mx-auto">
           <RevealOnScroll delay={0.1}>
-            <div className="bg-[#FFFDEE] rounded-2xl p-6 border border-[#E9C763]/35 text-center">
+            <div className="relative bg-[#FFFDEE] rounded-2xl p-6 border border-[#E9C763]/35 text-center">
+              {/* Wayang Akad (left) */}
+              <RevealOnScroll
+                direction="left"
+                delay={0.15}
+                className="pointer-events-none absolute -left-8 -top-3 z-20 w-24"
+              >
+                <motion.div
+                  animate={{ y: [0, -8, 0], rotate: [-4, 4, -4] }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                >
+                  <Image
+                    src="/akad.webp"
+                    alt=""
+                    width={160}
+                    height={220}
+                    className="w-full h-auto"
+                  />
+                </motion.div>
+              </RevealOnScroll>
+
+              {/* Akad Cloud (top right) */}
+              <RevealOnScroll
+                direction="right"
+                delay={0.2}
+                className="pointer-events-none absolute -right-5 -top-5 z-20 w-28"
+              >
+                <motion.div
+                  animate={{ x: [0, -8, 0] }}
+                  transition={{
+                    duration: 7,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                >
+                  <Image
+                    src="/akadcloud.webp"
+                    alt=""
+                    width={180}
+                    height={100}
+                    className="w-full h-auto"
+                  />
+                </motion.div>
+              </RevealOnScroll>
+
               <h3 className="font-elegant text-2xl font-medium text-[#562826]">
                 Akad Nikah
               </h3>
@@ -127,7 +195,31 @@ export default function EventSection() {
           </RevealOnScroll>
 
           <RevealOnScroll delay={0.14}>
-            <div className="bg-[#FFFDEE] rounded-2xl p-6 border border-[#E9C763]/35 text-center">
+            <div className="relative bg-[#FFFDEE] rounded-2xl p-6 border border-[#E9C763]/35 text-center">
+              {/* Resepsi Cloud + Gunungan (top left) */}
+              <RevealOnScroll
+                direction="left"
+                delay={0.15}
+                className="pointer-events-none absolute -left-9 -top-7 z-20 w-28"
+              >
+                <motion.div
+                  animate={{ x: [0, 8, 0] }}
+                  transition={{
+                    duration: 7.5,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                >
+                  <Image
+                    src="/resepsicloud.webp"
+                    alt=""
+                    width={180}
+                    height={140}
+                    className="w-full h-auto"
+                  />
+                </motion.div>
+              </RevealOnScroll>
+
               <h3 className="font-elegant text-2xl font-medium text-[#562826]">
                 Resepsi Pernikahan
               </h3>
@@ -169,6 +261,30 @@ export default function EventSection() {
           </RevealOnScroll>
         </div>
       </div>
+
+      {/* Wayang Resepsi menempel di sisi kanan layar/device */}
+      <RevealOnScroll
+        direction="right"
+        delay={0.2}
+        className="pointer-events-none absolute -right-16 bottom-6 z-20 w-48"
+      >
+        <motion.div
+          animate={{ y: [0, -8, 0], rotate: [4, -4, 4] }}
+          transition={{
+            duration: 4.5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <Image
+            src="/resepsi.webp"
+            alt=""
+            width={240}
+            height={330}
+            className="w-full h-auto"
+          />
+        </motion.div>
+      </RevealOnScroll>
     </section>
   );
 }

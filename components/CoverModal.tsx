@@ -75,13 +75,13 @@ export default function CoverModal({
                   className="mb-4"
                 >
                   <h1 className="font-blosta text-5xl text-[#FFFDEE] font-normal leading-none drop-shadow-sm">
-                    Yuvan
+                    <b>Yuvan</b>
                   </h1>
                   <span className="font-cotoris text-sm text-[#E9C763] block my-1">
                     &amp;
                   </span>
                   <span className="font-blosta text-5xl text-[#FFFDEE] font-normal leading-none block drop-shadow-sm">
-                    Safira
+                    <b>Safira</b>
                   </span>
                 </motion.div>
 

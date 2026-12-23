@@ -58,9 +58,8 @@ export default function GallerySection() {
 
       <div className="relative z-10">
         <RevealOnScroll delay={0}>
-          <p className="font-body text-xs text-[#7A4B49] mb-1">Momen Bersama</p>
           <h2 className="font-elegant text-3xl font-medium text-[#562826] mb-2">
-            Galeri Foto
+            <b>Our Gallery</b>
           </h2>
           <p className="font-body text-xs text-[#7A4B49] max-w-[300px] mx-auto mb-8 leading-relaxed">
             Potret singkat perjalanan kami menuju hari bahagia.

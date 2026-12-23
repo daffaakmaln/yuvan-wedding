@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { motion } from "motion/react";
 import RevealOnScroll from "./RevealOnScroll";
 
 function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -32,13 +33,71 @@ export default function CoupleSection() {
       {/* Background image */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Image
-          src="/12couple.png"
+          src="/couple.webp"
           alt=""
           fill
           sizes="(max-width: 480px) 100vw, 480px"
           className="object-cover object-center"
         />
       </div>
+
+      {/* Floating clouds in left/right gaps (on loop + reveal) */}
+      <RevealOnScroll
+        direction="left"
+        delay={0.1}
+        className="pointer-events-none absolute top-16 -left-10 z-[5] w-36"
+      >
+        <motion.div
+          animate={{ x: [0, 14, 0] }}
+          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Image
+            src="/cloud.webp"
+            alt=""
+            width={240}
+            height={120}
+            className="w-full h-auto opacity-85"
+          />
+        </motion.div>
+      </RevealOnScroll>
+
+      <RevealOnScroll
+        direction="right"
+        delay={0.15}
+        className="pointer-events-none absolute top-[44%] -right-10 z-[5] w-40"
+      >
+        <motion.div
+          animate={{ x: [0, -14, 0] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Image
+            src="/cloud.webp"
+            alt=""
+            width={240}
+            height={120}
+            className="w-full h-auto scale-x-[-1] opacity-85"
+          />
+        </motion.div>
+      </RevealOnScroll>
+
+      <RevealOnScroll
+        direction="left"
+        delay={0.2}
+        className="pointer-events-none absolute bottom-32 -left-8 z-[5] w-32"
+      >
+        <motion.div
+          animate={{ x: [0, 12, 0] }}
+          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Image
+            src="/cloud.webp"
+            alt=""
+            width={240}
+            height={120}
+            className="w-full h-auto opacity-80"
+          />
+        </motion.div>
+      </RevealOnScroll>
 
       {/* Groom (Yuvan) */}
       <div className="relative z-10 max-w-[340px] mx-auto mb-10">
@@ -152,6 +211,27 @@ export default function CoupleSection() {
           </a>
         </RevealOnScroll>
       </div>
+
+      {/* Bottom cloud ornament (on loop + reveal) */}
+      <RevealOnScroll
+        direction="up"
+        delay={0.15}
+        className="pointer-events-none relative z-20 -mx-6 -mb-14 mt-8"
+      >
+        <motion.div
+          animate={{ x: [-12, 12, -12] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Image
+            src="/bottomcloud.webp"
+            alt=""
+            width={960}
+            height={300}
+            sizes="(max-width: 480px) 100vw, 480px"
+            className="w-full h-auto block opacity-95 scale-125 origin-bottom"
+          />
+        </motion.div>
+      </RevealOnScroll>
     </section>
   );
 }

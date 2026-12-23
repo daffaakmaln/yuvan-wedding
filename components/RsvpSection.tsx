@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import { motion } from "motion/react";
 import RevealOnScroll from "./RevealOnScroll";
 
 interface Comment {
@@ -128,6 +129,17 @@ export default function RsvpSection() {
       id="rsvp"
       className="relative px-6 py-14 overflow-hidden bg-[#562826]"
     >
+      {/* Background image */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <Image
+          src="/1event.png"
+          alt=""
+          fill
+          sizes="(max-width: 480px) 100vw, 480px"
+          className="object-cover object-center"
+        />
+      </div>
+
       {/* Top ornament */}
       <RevealOnScroll delay={0}>
         <div className="flex justify-center mb-2">
@@ -148,6 +160,45 @@ export default function RsvpSection() {
             Berikan doa restu dan konfirmasi kehadiran Anda
           </p>
         </div>
+      </RevealOnScroll>
+
+      {/* Top-right cloud & Left wayang ornaments around form */}
+      <RevealOnScroll
+        direction="right"
+        delay={0.15}
+        className="pointer-events-none absolute -right-4 top-28 z-20 w-28"
+      >
+        <motion.div
+          animate={{ x: [0, -8, 0] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Image
+            src="/akadcloud.webp"
+            alt=""
+            width={180}
+            height={100}
+            className="w-full h-auto"
+          />
+        </motion.div>
+      </RevealOnScroll>
+
+      <RevealOnScroll
+        direction="left"
+        delay={0.15}
+        className="pointer-events-none absolute -left-8 top-44 z-20 w-24"
+      >
+        <motion.div
+          animate={{ y: [0, -8, 0], rotate: [-4, 4, -4] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Image
+            src="/akad.webp"
+            alt=""
+            width={160}
+            height={220}
+            className="w-full h-auto"
+          />
+        </motion.div>
       </RevealOnScroll>
 
       {/* Form RSVP */}
@@ -237,8 +288,31 @@ export default function RsvpSection() {
       </RevealOnScroll>
 
       {/* Message Feed */}
-      <RevealOnScroll delay={0.12} className="mt-8">
-        <div className="max-w-[360px] mx-auto bg-[#FFFDEE] rounded-2xl p-4 border border-[#E9C763]/35">
+      <RevealOnScroll delay={0.12} className="mt-8 relative">
+        <div className="relative max-w-[360px] mx-auto bg-[#FFFDEE] rounded-2xl p-4 border border-[#E9C763]/35">
+          {/* Resepsi Cloud + Gunungan (top left of feed) */}
+          <RevealOnScroll
+            direction="left"
+            delay={0.15}
+            className="pointer-events-none absolute -left-20 -bottom-12 z-20 w-28"
+          >
+            <motion.div
+              animate={{ x: [0, 8, 0] }}
+              transition={{
+                duration: 7.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <Image
+                src="/resepsicloud.webp"
+                alt=""
+                width={180}
+                height={140}
+                className="w-full h-auto"
+              />
+            </motion.div>
+          </RevealOnScroll>
           <div className="max-h-[360px] overflow-y-auto pr-2 space-y-4 text-left divide-y divide-[#562826]/10">
             {comments.map((c, i) => (
               <div key={c.id} className={i !== 0 ? "pt-4" : ""}>
@@ -260,6 +334,26 @@ export default function RsvpSection() {
             ))}
           </div>
         </div>
+      </RevealOnScroll>
+
+      {/* Wayang Resepsi menempel di sisi kanan layar */}
+      <RevealOnScroll
+        direction="right"
+        delay={0.2}
+        className="pointer-events-none absolute -right-12 bottom-6 z-20 w-48"
+      >
+        <motion.div
+          animate={{ y: [0, -8, 0], rotate: [4, -4, 4] }}
+          transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Image
+            src="/resepsi.webp"
+            alt=""
+            width={240}
+            height={330}
+            className="w-full h-auto"
+          />
+        </motion.div>
       </RevealOnScroll>
     </section>
   );
