@@ -29,6 +29,17 @@ export default function CoupleSection() {
       id="couple"
       className="relative px-6 py-14 text-center overflow-hidden bg-[#FFFDEE]"
     >
+      {/* Background image */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <Image
+          src="/12couple.png"
+          alt=""
+          fill
+          sizes="(max-width: 480px) 100vw, 480px"
+          className="object-cover object-center"
+        />
+      </div>
+
       {/* Groom (Yuvan) */}
       <div className="relative z-10 max-w-[340px] mx-auto mb-10">
         <RevealOnScroll delay={0}>

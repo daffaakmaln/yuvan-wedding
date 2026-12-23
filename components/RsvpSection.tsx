@@ -141,9 +141,6 @@ export default function RsvpSection() {
         </div>
 
         <div className="text-center mb-6">
-          <p className="font-body text-xs text-[#E9C763] mb-1">
-            Konfirmasi dan Doa
-          </p>
           <h2 className="font-elegant text-3xl font-medium text-[#FFFDEE]">
             Ucapan dan Doa
           </h2>

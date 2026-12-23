@@ -4,7 +4,6 @@ import React from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
 import { MailOpen } from "lucide-react";
-import { GununganMark } from "./WayangOrnaments";
 
 interface CoverModalProps {
   isOpen: boolean;
@@ -28,91 +27,108 @@ export default function CoverModal({
           transition={{ duration: 2.2, ease: slowEase }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#3A1A19]"
         >
-          <div className="relative w-full max-w-[480px] h-full flex flex-col justify-between overflow-hidden bg-[#562826] border-x border-[#E9C763]/25">
-            {/* Couple photo with maroon veil */}
-            <div className="absolute inset-0 z-0">
-              <Image
-                src="/new_photos/1.jpg"
-                alt="Yuvan dan Safira"
-                fill
-                priority
-                sizes="(max-width: 480px) 100vw, 480px"
-                className="object-cover object-center opacity-35"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#562826]/75 via-[#562826]/70 to-[#3A1A19]/95" />
+          <div className="relative w-full max-w-[480px] h-full overflow-hidden bg-[#562826] border-x border-[#E9C763]/25 grid grid-cols-[24%_76%]">
+            {/* Left vertical sidebar: SAVE THE DATE + vertical line */}
+            <motion.div
+              initial={{ opacity: 0, x: -12 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1.2, delay: 0.15, ease: slowEase }}
+              className="relative z-10 h-full bg-[#562826] border-r border-[#E9C763]/25 flex flex-col items-center justify-between pt-10 pb-8 px-2 gap-6"
+            >
+              <div className="flex items-start justify-center">
+                <span
+                  className="font-radley text-3xl sm:text-4xl tracking-[0.12em] text-[#FFFDEE] whitespace-nowrap uppercase"
+                  style={{
+                    writingMode: "vertical-rl",
+                    transform: "rotate(180deg)",
+                  }}
+                >
+                  Save The Date
+                </span>
+              </div>
+
+              <div className="w-px flex-1 bg-[#E9C763]/60" />
+            </motion.div>
+
+            {/* Right main photo & lower typography */}
+            <div className="relative h-full w-full overflow-hidden flex flex-col justify-end">
+              {/* Background photo */}
+              <div className="absolute inset-0 z-0">
+                <Image
+                  src="/covernew2.png"
+                  alt="Yuvan dan Safira"
+                  fill
+                  priority
+                  sizes="(max-width: 480px) 76vw, 365px"
+                  className="object-cover object-[99%_center]"
+                />
+                {/* Soft bottom gradient for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#3A1A19]/90 via-[#3A1A19]/35 to-transparent" />
+              </div>
+
+              {/* Lower-half centered content */}
+              <div className="relative z-10 px-5 pb-10 pt-8 text-center flex flex-col items-center">
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1.3, delay: 0.35, ease: slowEase }}
+                  className="mb-4"
+                >
+                  <h1 className="font-blosta text-5xl text-[#FFFDEE] font-normal leading-none drop-shadow-sm">
+                    Yuvan
+                  </h1>
+                  <span className="font-cotoris text-sm text-[#E9C763] block my-1">
+                    &amp;
+                  </span>
+                  <span className="font-blosta text-5xl text-[#FFFDEE] font-normal leading-none block drop-shadow-sm">
+                    Safira
+                  </span>
+                </motion.div>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1.3, delay: 0.55, ease: slowEase }}
+                  className="font-cotoris text-xs text-[#FFFDEE]/90 max-w-[200px] leading-relaxed mb-4"
+                >
+                  We invite you to join our wedding
+                </motion.p>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1.3, delay: 0.7, ease: slowEase }}
+                  className="font-cotoris text-base text-[#FFFDEE] tracking-[0.22em] tabular-nums mb-6"
+                >
+                  31 &nbsp;|&nbsp; 01 &nbsp;|&nbsp; 27
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1.3, delay: 0.85, ease: slowEase }}
+                  className="w-full max-w-[230px] space-y-2.5"
+                >
+                  <div>
+                    <p className="font-cotoris text-[11px] text-[#FFFDEE]/75">
+                      Kepada Yth.
+                    </p>
+                    <p className="font-cotoris text-sm text-[#E9C763] capitalize leading-snug">
+                      {guestName}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={onOpen}
+                    className="w-full inline-flex items-center justify-center gap-2 h-10 px-5 bg-[#E9C763] hover:bg-[#DFBC54] active:scale-[0.98] text-[#562826] rounded-full font-cotoris font-medium text-sm tracking-wide transition-[background-color,transform] duration-150 cursor-pointer shadow-[0_6px_18px_rgba(0,0,0,0.28)]"
+                  >
+                    <MailOpen className="w-4 h-4" strokeWidth={1.5} />
+                    <span>Buka Undangan</span>
+                  </button>
+                </motion.div>
+              </div>
             </div>
-
-            {/* Inner gold hairline frame */}
-            <div className="pointer-events-none absolute inset-4 z-10 border border-[#E9C763]/25 rounded-2xl" />
-
-            {/* Top ornament */}
-            <motion.div
-              initial={{ opacity: 0, y: -18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.3, delay: 0.15, ease: slowEase }}
-              className="relative z-10 w-full pt-8 flex flex-col items-center"
-            >
-              <Image
-                src="/2025/06/Lampu-a-768x660.png"
-                alt="Ornamen Lampu"
-                width={160}
-                height={138}
-                priority
-                className="w-28 opacity-90"
-              />
-            </motion.div>
-
-            {/* Center: Gunungan + Couple Names in Julietta Messie */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.4, delay: 0.45, ease: slowEase }}
-              className="relative z-10 px-8 text-center"
-            >
-              <div className="flex justify-center mb-4">
-                <GununganMark className="w-11 h-16 text-[#E9C763]" />
-              </div>
-
-              <p className="font-elegant text-base text-[#E9C763] tracking-normal mb-2">
-                The Wedding of
-              </p>
-
-              <h1 className="font-script text-6xl text-[#FFFDEE] leading-tight font-normal">
-                Yuvan &amp; Safira
-              </h1>
-
-              <p className="font-body text-sm text-[#E9C763]/90 mt-3 font-normal">
-                Minggu, 31 Januari 2027
-              </p>
-            </motion.div>
-
-            {/* Bottom Guest Card & CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.4, delay: 0.8, ease: slowEase }}
-              className="relative z-10 px-8 pb-12 text-center"
-            >
-              <div className="bg-[#FFFDEE] rounded-2xl p-5 border border-[#E9C763]/40 mb-5">
-                <p className="font-body text-xs text-[#7A4B49] mb-1">
-                  Kepada Yth. Bapak/Ibu/Saudara/i
-                </p>
-                <h2 className="font-elegant text-2xl font-medium text-[#562826] my-1 capitalize">
-                  {guestName}
-                </h2>
-                <p className="font-body text-xs text-[#7A4B49]/85 mt-1">
-                  Mohon maaf apabila ada kesalahan penulisan nama atau gelar
-                </p>
-              </div>
-
-              <button
-                onClick={onOpen}
-                className="inline-flex items-center justify-center gap-2 h-11 px-6 bg-[#E9C763] hover:bg-[#DFBC54] active:scale-[0.98] text-[#562826] rounded-lg font-body font-medium text-sm transition-[background-color,transform] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9C763]"
-              >
-                <MailOpen className="w-4 h-4" strokeWidth={1.5} />
-                <span>Buka Undangan</span>
-              </button>
-            </motion.div>
           </div>
         </motion.div>
       )}

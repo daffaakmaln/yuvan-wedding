@@ -74,7 +74,7 @@ function InvitationContent() {
         {isOpened && !showBumper && <BottomNav />}
 
         {isOpened && !showBumper && (
-          <div className="divide-y divide-[#562826]/10 pb-20">
+          <div className="pb-20">
             <HeroSection />
             <CoupleSection />
             <EventSection />

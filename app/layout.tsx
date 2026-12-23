@@ -22,6 +22,24 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const blostaScript = localFont({
+  src: "../public/fonts/Blosta-Script.otf",
+  variable: "--font-blosta",
+  display: "swap",
+});
+
+const cotoris = localFont({
+  src: "../public/fonts/Cotoris.otf",
+  variable: "--font-cotoris",
+  display: "swap",
+});
+
+const radley = localFont({
+  src: "../public/fonts/Radley-Regular.ttf",
+  variable: "--font-radley",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "The Wedding of Yuvan & Safira",
   description:
@@ -41,7 +59,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${juliettaMessie.variable} ${cormorant.variable} ${plusJakarta.variable}`}
+      className={`${juliettaMessie.variable} ${cormorant.variable} ${plusJakarta.variable} ${blostaScript.variable} ${cotoris.variable} ${radley.variable}`}
     >
       <body className="bg-[#3A1A19] text-[#562826] font-body antialiased selection:bg-[#E9C763]/40 selection:text-[#562826]">
         {children}

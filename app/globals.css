@@ -37,6 +37,50 @@ body {
   font-family: var(--font-sans-body), system-ui, -apple-system, sans-serif;
 }
 
+@font-face {
+  font-family: "BlostaScript";
+  src: url("/fonts/Blosta-Script.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cotoris";
+  src: url("/fonts/Cotoris.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cotoris";
+  src: url("/fonts/CotorisBold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Radley";
+  src: url("/fonts/Radley-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-blosta {
+  font-family: "BlostaScript", Georgia, serif;
+}
+
+.font-cotoris {
+  font-family: "Cotoris", Georgia, serif;
+}
+
+.font-radley {
+  font-family: "Radley", Georgia, serif;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 4px;
