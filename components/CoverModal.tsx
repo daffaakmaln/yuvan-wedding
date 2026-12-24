@@ -37,7 +37,7 @@ export default function CoverModal({
             >
               <div className="flex items-start justify-center">
                 <span
-                  className="font-radley text-3xl sm:text-4xl tracking-[0.12em] text-[#FFFDEE] whitespace-nowrap uppercase"
+                  className="font-cotoris font-light text-3xl sm:text-4xl tracking-[0.12em] text-[#FFFDEE] whitespace-nowrap uppercase"
                   style={{
                     writingMode: "vertical-rl",
                     transform: "rotate(180deg)",

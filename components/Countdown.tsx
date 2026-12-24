@@ -46,12 +46,12 @@ export default function Countdown() {
       {items.map((item) => (
         <div
           key={item.label}
-          className="bg-[#F7F3DD] border border-[#562826]/12 rounded-xl py-3 px-2 text-center"
+          className="bg-[#562826] border border-[#E9C763]/45 rounded-xl py-3.5 px-2 text-center shadow-[0_6px_16px_rgba(86,40,38,0.18)]"
         >
-          <span className="block font-elegant text-2xl font-medium text-[#562826] leading-none tabular-nums">
+          <span className="block font-elegant text-3xl font-semibold text-[#E9C763] leading-none tabular-nums">
             {String(item.value).padStart(2, "0")}
           </span>
-          <span className="font-body text-xs text-[#7A4B49] mt-2 block">
+          <span className="font-body text-[11px] font-medium text-[#FFFDEE]/90 mt-2 block">
             {item.label}
           </span>
         </div>

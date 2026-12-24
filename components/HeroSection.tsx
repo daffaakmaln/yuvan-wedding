@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { motion } from "motion/react";
 import RevealOnScroll from "./RevealOnScroll";
 import Countdown from "./Countdown";
 import { GununganMark, WayangDivider } from "./WayangOrnaments";
@@ -40,7 +41,7 @@ export default function HeroSection() {
 
         {/* Greeting & Q.S. Ar-Rum : 21 */}
         <RevealOnScroll delay={0.05}>
-          <p className="font-elegant text-lg text-[#562826] font-medium mb-3">
+          <p className="font-elegant text-xl text-[#562826] font-semibold mb-3">
             <b>Assalamu&rsquo;alaikum Warahmatullahi Wabarakatuh</b>
           </p>
           <p className="font-body text-sm text-[#7A4B49] leading-relaxed max-w-[360px] mx-auto mb-6">
@@ -70,7 +71,14 @@ export default function HeroSection() {
         {/* Quote Ar-Rum : 21 from printed invitation */}
         <RevealOnScroll delay={0.2}>
           <WayangDivider />
-          <p className="font-body text-xs text-[#7A4B49] leading-relaxed max-w-[340px] mx-auto">
+          <p
+            dir="rtl"
+            lang="ar"
+            className="text-xl text-[#562826] leading-loose max-w-[360px] mx-auto mb-3 font-medium"
+          >
+            وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً ۗ اِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ
+          </p>
+          <p className="font-body text-sm text-[#562826]/90 leading-relaxed max-w-[350px] mx-auto">
             &ldquo;Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia
             menciptakan pasangan-pasangan untukmu dari jenismu sendiri agar kamu
             merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa cinta
@@ -105,14 +113,20 @@ export default function HeroSection() {
               sizes="(max-width: 480px) 100vw, 480px"
               className="relative z-10 w-full h-auto block pointer-events-none"
             />
-            <Image
-              src="/wayang.png"
-              alt="Ornamen Wayang"
-              width={960}
-              height={400}
-              sizes="(max-width: 480px) 100vw, 480px"
-              className="absolute inset-x-0 bottom-0 z-20 w-full h-auto block pointer-events-none"
-            />
+            <motion.div
+              animate={{ y: [0, -6, 0], rotate: [-3, 3, -3] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute inset-x-0 bottom-0 z-20 origin-bottom"
+            >
+              <Image
+                src="/wayang.png"
+                alt="Ornamen Wayang"
+                width={960}
+                height={400}
+                sizes="(max-width: 480px) 100vw, 480px"
+                className="w-full h-auto block pointer-events-none"
+              />
+            </motion.div>
           </div>
         </RevealOnScroll>
       </div>
