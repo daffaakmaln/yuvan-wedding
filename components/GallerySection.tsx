@@ -68,32 +68,45 @@ export default function GallerySection() {
 
         {/* Photo Grid */}
         <div className="grid grid-cols-2 gap-3 max-w-[360px] mx-auto">
-          {galleryImages.map((src, idx) => (
-            <RevealOnScroll
-              key={src}
-              delay={(idx % 4) * 0.04}
-              className={
-                idx === 0 || idx === 7
-                  ? "col-span-2 aspect-[16/10]"
-                  : "aspect-[4/5]"
-              }
-            >
-              <button
-                type="button"
-                onClick={() => openLightbox(idx)}
-                aria-label={`Lihat foto prewedding ${idx + 1}`}
-                className="relative block w-full h-full rounded-xl overflow-hidden border border-[#562826]/12 bg-[#F7F3DD] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#562826]"
+          {galleryImages.map((src, idx) => {
+            const isWide = idx === 0 || idx === 7;
+            const fromLeft =
+              idx === 0 ||
+              (idx >= 1 && idx <= 6 && idx % 2 === 1) ||
+              (idx >= 8 && idx % 2 === 0);
+
+            return (
+              <motion.div
+                key={src}
+                initial={{ opacity: 0, x: fromLeft ? -160 : 160 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{
+                  duration: 3,
+                  delay: isWide ? 0 : fromLeft ? 0 : 0.25,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={
+                  isWide ? "col-span-2 aspect-[16/10]" : "aspect-[4/5]"
+                }
               >
-                <Image
-                  src={src}
-                  alt={`Prewedding Yuvan dan Safira ${idx + 1}`}
-                  fill
-                  sizes="(max-width: 480px) 50vw, 240px"
-                  className="object-cover transition-opacity duration-200 hover:opacity-90"
-                />
-              </button>
-            </RevealOnScroll>
-          ))}
+                <button
+                  type="button"
+                  onClick={() => openLightbox(idx)}
+                  aria-label={`Lihat foto prewedding ${idx + 1}`}
+                  className="relative block w-full h-full rounded-xl overflow-hidden border border-[#562826]/12 bg-[#F7F3DD] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#562826]"
+                >
+                  <Image
+                    src={src}
+                    alt={`Prewedding Yuvan dan Safira ${idx + 1}`}
+                    fill
+                    sizes="(max-width: 480px) 50vw, 240px"
+                    className="object-cover transition-opacity duration-200 hover:opacity-90"
+                  />
+                </button>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
 

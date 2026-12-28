@@ -32,8 +32,8 @@ export default function FooterSection() {
           <RevealOnScroll delay={0}>
             <p className="font-body text-sm text-[#562826] leading-relaxed max-w-[320px] mx-auto mb-5">
               Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
-              Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada
-              kedua mempelai.
+              Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu
+              kepada kedua mempelai.
             </p>
 
             <p className="font-elegant text-base font-medium text-[#562826] mb-8">
@@ -48,6 +48,18 @@ export default function FooterSection() {
             <h2 className="font-script text-5xl text-[#562826] font-normal leading-tight">
               Yuvan &amp; Safira
             </h2>
+          </RevealOnScroll>
+
+          <RevealOnScroll direction="up" delay={0.12}>
+            <div className="flex justify-center mt-4">
+              <Image
+                src="/chibi1.svg"
+                alt="Chibi Yuvan dan Safira"
+                width={160}
+                height={160}
+                className="w-50 h-auto object-contain"
+              />
+            </div>
           </RevealOnScroll>
         </div>
       </div>
