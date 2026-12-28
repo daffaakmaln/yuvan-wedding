@@ -72,7 +72,7 @@ export default function CoverModal({
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 1.3, delay: 0.35, ease: slowEase }}
-                  className="mb-4"
+                  className="mb-7"
                 >
                   <h1 className="font-blosta text-5xl text-[#FFFDEE] font-normal leading-none drop-shadow-sm">
                     <b>Yuvan</b>

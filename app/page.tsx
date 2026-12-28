@@ -25,7 +25,13 @@ function InvitationContent() {
     searchParams.get("kepada") ||
     "Tamu Undangan";
 
-  const guestName = decodeURIComponent(rawGuest).replace(/_/g, " ");
+  let guestName = rawGuest;
+  try {
+    guestName = decodeURIComponent(rawGuest);
+  } catch {
+    guestName = rawGuest;
+  }
+  guestName = guestName.replace(/_/g, " ").slice(0, 60);
 
   const [isOpened, setIsOpened] = useState(false);
   const [showBumper, setShowBumper] = useState(false);

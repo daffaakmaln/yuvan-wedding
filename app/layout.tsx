@@ -41,13 +41,14 @@ const radley = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://yuvan-safira.vercel.app"),
   title: "The Wedding of Yuvan & Safira",
   description:
     "Undangan Pernikahan Yuvan Adika Putra & Safira Tiara Putri — Minggu, 31 Januari 2027",
   openGraph: {
     title: "The Wedding of Yuvan & Safira",
     description: "Minggu, 31 Januari 2027 — Wates, Kediri",
-    images: ["/new_photos/1.jpg"],
+    images: ["/thumbnail.png"],
   },
 };
 
