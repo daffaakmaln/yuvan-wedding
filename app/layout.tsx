@@ -57,11 +57,11 @@ export const metadata: Metadata = {
     description: "Minggu, 31 Januari 2027 — Wates, Kediri",
     images: [
       {
-        url: "/thumbnail.png",
-        width: 1200,
-        height: 630,
+        url: "/thumbnail.jpg",
+        width: 717,
+        height: 1198,
         alt: "The Wedding of Yuvan & Safira",
-        type: "image/png",
+        type: "image/jpeg",
       },
     ],
   },
