@@ -61,12 +61,11 @@ export default function LoveStory() {
         <RevealOnScroll delay={0}>
         <div className="flex justify-center mb-3">
           <Image
-            src="/2025/06/kupu.gif"
-            alt="Kupu-kupu"
-            width={48}
-            height={48}
-            className="w-12 h-12 object-contain"
-            unoptimized
+            src="/1CHIBI2.svg"
+            alt="Chibi Yuvan dan Safira"
+            width={160}
+            height={160}
+            className="w-28 h-auto object-contain"
           />
         </div>
         <p className="font-body text-xs text-[#7A4B49] mb-1">Perjalanan Kami</p>
