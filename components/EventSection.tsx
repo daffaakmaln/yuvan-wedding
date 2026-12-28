@@ -9,7 +9,7 @@ import RevealOnScroll from "./RevealOnScroll";
 const MAP_URL = "https://maps.app.goo.gl/TvrqxtSGo73abqH18?g_st=aw";
 const MAP_EMBED_URL =
   "https://maps.google.com/maps?q=Gedung+Balai+Desa+Sumberagung+Wates+Kediri&t=&z=15&ie=UTF8&iwloc=&output=embed";
-const VENUE_NAME = "Gedung Balai Desa Sumberagung";
+const VENUE_NAME = "Gedung Serbaguna Balai Desa Sumberagung";
 const VENUE_AREA = "Kec. Wates, Kab. Kediri";
 
 export default function EventSection() {
@@ -171,7 +171,7 @@ export default function EventSection() {
                 </motion.div>
               </RevealOnScroll>
 
-              <h3 className="font-elegant text-2xl font-medium text-[#562826]">
+              <h3 className="font-elegant text-2xl font-bold text-[#562826]">
                 Akad Nikah
               </h3>
               <p className="font-body text-xs text-[#7A4B49] mt-1 mb-4">
@@ -184,11 +184,11 @@ export default function EventSection() {
                     className="w-4 h-4 text-[#7A4B49]"
                     strokeWidth={1.5}
                   />
-                  <span className="font-medium">Minggu, 31 Januari 2027</span>
+                  <span className="font-semibold">Minggu, 31 Januari 2027</span>
                 </div>
                 <div className="flex items-center justify-center gap-2 tabular-nums">
                   <Clock className="w-4 h-4 text-[#7A4B49]" strokeWidth={1.5} />
-                  <span>08.00 – 10.00 WIB</span>
+                  <span className="font-medium">08.00 – 10.00 WIB</span>
                 </div>
               </div>
             </div>
@@ -220,7 +220,7 @@ export default function EventSection() {
                 </motion.div>
               </RevealOnScroll>
 
-              <h3 className="font-elegant text-2xl font-medium text-[#562826]">
+              <h3 className="font-elegant text-2xl font-bold text-[#562826]">
                 Resepsi Pernikahan
               </h3>
               <p className="font-body text-xs text-[#7A4B49] mt-1 mb-4">
@@ -233,7 +233,7 @@ export default function EventSection() {
                     className="w-4 h-4 text-[#7A4B49]"
                     strokeWidth={1.5}
                   />
-                  <span className="font-medium">Minggu, 31 Januari 2027</span>
+                  <span className="font-semibold">Minggu, 31 Januari 2027</span>
                 </div>
 
                 <div className="text-left bg-[#F7F3DD] rounded-xl px-4 py-3 space-y-2 border border-[#562826]/10 text-xs">

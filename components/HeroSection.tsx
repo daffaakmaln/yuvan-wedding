@@ -58,7 +58,7 @@ export default function HeroSection() {
           <h1 className="font-script text-6xl text-[#562826] font-normal leading-tight my-2">
             <b>Yuvan &amp; Safira</b>
           </h1>
-          <p className="font-body text-sm text-[#7A4B49] font-medium mt-2">
+          <p className="font-body text-lg text-[#562826] font-semibold mt-2">
             Minggu, 31 Januari 2027
           </p>
         </RevealOnScroll>
@@ -76,7 +76,9 @@ export default function HeroSection() {
             lang="ar"
             className="text-xl text-[#562826] leading-loose max-w-[360px] mx-auto mb-3 font-medium"
           >
-            وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً ۗ اِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ
+            وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا
+            لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً
+            ۗ اِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ
           </p>
           <p className="font-body text-sm text-[#562826]/90 leading-relaxed max-w-[350px] mx-auto">
             &ldquo;Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia
@@ -111,12 +113,16 @@ export default function HeroSection() {
               width={960}
               height={400}
               sizes="(max-width: 480px) 100vw, 480px"
-              className="relative z-10 w-full h-auto block pointer-events-none"
+              className="relative z-20 w-full h-auto block pointer-events-none"
             />
             <motion.div
               animate={{ y: [0, -6, 0], rotate: [-3, 3, -3] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute inset-x-0 bottom-0 z-20 origin-bottom"
+              transition={{
+                duration: 4.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute inset-x-0 bottom-0 z-10 origin-bottom"
             >
               <Image
                 src="/wayang.png"
