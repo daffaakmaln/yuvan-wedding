@@ -13,6 +13,7 @@ import EventSection from "@/components/EventSection";
 import LoveStory from "@/components/LoveStory";
 import GallerySection from "@/components/GallerySection";
 import GiftSection from "@/components/GiftSection";
+import GiftAddressSection from "@/components/GiftAddressSection";
 import RsvpSection from "@/components/RsvpSection";
 import FooterSection from "@/components/FooterSection";
 
@@ -81,6 +82,7 @@ function InvitationContent() {
             <LoveStory />
             <GallerySection />
             <GiftSection />
+            <GiftAddressSection />
             <RsvpSection />
             <FooterSection />
           </div>
