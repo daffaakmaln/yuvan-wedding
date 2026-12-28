@@ -42,11 +42,16 @@ const radley = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yuvan-safira.vercel.app"),
+
   title: "The Wedding of Yuvan & Safira",
+
   description:
     "Undangan Pernikahan Yuvan Adika Putra & Safira Tiara Putri — Minggu, 31 Januari 2027",
+
   openGraph: {
     type: "website",
+    locale: "id_ID",
+    siteName: "The Wedding of Yuvan & Safira",
     url: "https://yuvan-safira.vercel.app",
     title: "The Wedding of Yuvan & Safira",
     description: "Minggu, 31 Januari 2027 — Wates, Kediri",
@@ -56,8 +61,21 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: "The Wedding of Yuvan & Safira",
+        type: "image/png",
       },
     ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "The Wedding of Yuvan & Safira",
+    description: "Minggu, 31 Januari 2027 — Wates, Kediri",
+    images: ["/thumbnail.png"],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
