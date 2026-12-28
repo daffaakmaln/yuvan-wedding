@@ -46,9 +46,18 @@ export const metadata: Metadata = {
   description:
     "Undangan Pernikahan Yuvan Adika Putra & Safira Tiara Putri — Minggu, 31 Januari 2027",
   openGraph: {
+    type: "website",
+    url: "https://yuvan-safira.vercel.app",
     title: "The Wedding of Yuvan & Safira",
     description: "Minggu, 31 Januari 2027 — Wates, Kediri",
-    images: ["/thumbnail.png"],
+    images: [
+      {
+        url: "/thumbnail.png",
+        width: 1200,
+        height: 630,
+        alt: "The Wedding of Yuvan & Safira",
+      },
+    ],
   },
 };
 
