@@ -78,9 +78,9 @@ export default function GallerySection() {
             return (
               <motion.div
                 key={src}
-                initial={{ opacity: 0, x: fromLeft ? -160 : 160 }}
+                initial={{ opacity: 0, x: fromLeft ? -80 : 80 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.35 }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{
                   duration: 3,
                   delay: isWide ? 0 : fromLeft ? 0 : 0.25,

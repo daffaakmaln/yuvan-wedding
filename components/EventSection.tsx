@@ -266,7 +266,7 @@ export default function EventSection() {
       <RevealOnScroll
         direction="right"
         delay={0.2}
-        className="pointer-events-none absolute -right-16 bottom-6 z-20 w-48"
+        className="pointer-events-none absolute -right-16 bottom-6 z-20 w-40"
       >
         <motion.div
           animate={{ y: [0, -8, 0], rotate: [4, -4, 4] }}
