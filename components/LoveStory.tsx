@@ -17,7 +17,7 @@ const stories: StoryItem[] = [
   {
     id: 1,
     title: "Awal Bertemu",
-    date: "Pertemuan Pertama",
+    date: "18 Maret 2023",
     content:
       "Segalanya bermula dari perkenalan sederhana yang perlahan tumbuh menjadi rasa saling percaya. Dari percakapan ringan hingga doa yang sama, kami belajar mengenal satu sama lain dengan tenang.",
   },
@@ -59,85 +59,88 @@ export default function LoveStory() {
 
       <div className="relative z-10">
         <RevealOnScroll delay={0}>
-        <div className="flex justify-center mb-3">
-          <Image
-            src="/1CHIBI2.svg"
-            alt="Chibi Yuvan dan Safira"
-            width={160}
-            height={160}
-            className="w-28 h-auto object-contain"
-          />
-        </div>
-        <p className="font-body text-xs text-[#7A4B49] mb-1">Perjalanan Kami</p>
-        <h2 className="font-elegant text-3xl font-medium text-[#562826] mb-2">
-          Kisah Cinta
-        </h2>
-        <p className="font-body text-xs text-[#7A4B49] max-w-[300px] mx-auto mb-8 leading-relaxed">
-          Datangnya cinta adalah takdir, hadir perlahan di waktu yang paling tepat.
-        </p>
-      </RevealOnScroll>
+          <div className="flex justify-center mb-3">
+            <Image
+              src="/1CHIBI2.svg"
+              alt="Chibi Yuvan dan Safira"
+              width={160}
+              height={160}
+              className="w-28 h-auto object-contain"
+            />
+          </div>
+          <p className="font-body text-xs text-[#7A4B49] mb-1">
+            Perjalanan Kami
+          </p>
+          <h2 className="font-elegant text-3xl font-medium text-[#562826] mb-2">
+            Kisah Cinta
+          </h2>
+          <p className="font-body text-xs text-[#7A4B49] max-w-[300px] mx-auto mb-8 leading-relaxed">
+            Datangnya cinta adalah takdir, hadir perlahan di waktu yang paling
+            tepat.
+          </p>
+        </RevealOnScroll>
 
-      {/* Accordion list */}
-      <div className="max-w-[360px] mx-auto space-y-3 text-left">
-        {stories.map((story, idx) => {
-          const isOpen = activeId === story.id;
-          return (
-            <RevealOnScroll key={story.id} delay={idx * 0.05}>
-              <div className="bg-[#F7F3DD] rounded-2xl border border-[#562826]/12 overflow-hidden">
-                <button
-                  onClick={() => toggle(story.id)}
-                  aria-expanded={isOpen}
-                  className="w-full px-5 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-[#EFE9CE]/60 transition-colors duration-150"
-                >
-                  <div className="flex items-center gap-3">
-                    <Heart
-                      className={`w-4 h-4 shrink-0 transition-colors duration-150 ${
-                        isOpen
-                          ? "text-[#562826] fill-[#E9C763]"
-                          : "text-[#7A4B49]"
+        {/* Accordion list */}
+        <div className="max-w-[360px] mx-auto space-y-3 text-left">
+          {stories.map((story, idx) => {
+            const isOpen = activeId === story.id;
+            return (
+              <RevealOnScroll key={story.id} delay={idx * 0.05}>
+                <div className="bg-[#F7F3DD] rounded-2xl border border-[#562826]/12 overflow-hidden">
+                  <button
+                    onClick={() => toggle(story.id)}
+                    aria-expanded={isOpen}
+                    className="w-full px-5 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-[#EFE9CE]/60 transition-colors duration-150"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Heart
+                        className={`w-4 h-4 shrink-0 transition-colors duration-150 ${
+                          isOpen
+                            ? "text-[#562826] fill-[#E9C763]"
+                            : "text-[#7A4B49]"
+                        }`}
+                        strokeWidth={1.5}
+                      />
+                      <div>
+                        <h3 className="font-elegant text-lg font-medium text-[#562826] leading-snug">
+                          {story.title}
+                        </h3>
+                        <span className="font-body text-xs text-[#7A4B49] block">
+                          {story.date}
+                        </span>
+                      </div>
+                    </div>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[#7A4B49] transition-transform duration-200 ${
+                        isOpen ? "rotate-180 text-[#562826]" : ""
                       }`}
                       strokeWidth={1.5}
                     />
-                    <div>
-                      <h3 className="font-elegant text-lg font-medium text-[#562826] leading-snug">
-                        {story.title}
-                      </h3>
-                      <span className="font-body text-xs text-[#7A4B49] block">
-                        {story.date}
-                      </span>
-                    </div>
-                  </div>
-                  <ChevronDown
-                    className={`w-4 h-4 text-[#7A4B49] transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-[#562826]" : ""
-                    }`}
-                    strokeWidth={1.5}
-                  />
-                </button>
+                  </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{
-                        height: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
-                        opacity: { duration: 0.25, ease: "easeOut" },
-                      }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-5 pb-5 pt-3 font-body text-sm text-[#562826]/90 leading-relaxed border-t border-[#562826]/10 bg-[#FFFDEE]/60">
-                        {story.content}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </RevealOnScroll>
-          );
-        })}
-      </div>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{
+                          height: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+                          opacity: { duration: 0.25, ease: "easeOut" },
+                        }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-5 pb-5 pt-3 font-body text-sm text-[#562826]/90 leading-relaxed border-t border-[#562826]/10 bg-[#FFFDEE]/60">
+                          {story.content}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </RevealOnScroll>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

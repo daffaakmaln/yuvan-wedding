@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import RevealOnScroll from "./RevealOnScroll";
 
 function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -21,6 +22,149 @@ function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
       <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
     </svg>
+  );
+}
+
+const yuvanPhotos = ["/yuvan/1.jpeg", "/yuvan/2.jpeg", "/yuvan/3.jpeg"];
+const safiraPhotos = ["/safira/1.jpeg", "/safira/2.jpeg", "/safira/3.jpeg"];
+
+interface PhotoWheelProps {
+  photos: string[];
+  altPrefix: string;
+}
+
+function PhotoWheel({ photos, altPrefix }: PhotoWheelProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const total = photos.length;
+
+  const prev = () => setActiveIndex((i) => (i - 1 + total) % total);
+  const next = () => setActiveIndex((i) => (i + 1) % total);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((i) => (i + 1) % total);
+    }, 15_000);
+    return () => clearInterval(timer);
+  }, [activeIndex, total]);
+
+  const getSlotStyle = (idx: number) => {
+    const rel = (idx - activeIndex + total) % total;
+    if (rel === 0) {
+      // Center
+      return { x: 0, y: 0, rotate: 0, scale: 1, zIndex: 20, opacity: 1 };
+    }
+    if (rel === 1) {
+      // Right
+      return {
+        x: 155,
+        y: 16,
+        rotate: 10,
+        scale: 0.85,
+        zIndex: 10,
+        opacity: 0.88,
+      };
+    }
+    // Left (rel === 2)
+    return {
+      x: -155,
+      y: 16,
+      rotate: -10,
+      scale: 0.85,
+      zIndex: 10,
+      opacity: 0.88,
+    };
+  };
+
+  return (
+    <div className="relative w-full mb-5 select-none">
+      {/* Wheel Stage */}
+      <div className="relative h-[300px] w-full flex items-center justify-center">
+        {photos.map((src, idx) => {
+          const style = getSlotStyle(idx);
+          const rel = (idx - activeIndex + total) % total;
+          const isCenter = rel === 0;
+
+          return (
+            <motion.div
+              key={src}
+              animate={{
+                x: style.x,
+                y: style.y,
+                rotate: style.rotate,
+                scale: style.scale,
+                opacity: style.opacity,
+              }}
+              transition={{
+                duration: 0.65,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              style={{ zIndex: style.zIndex }}
+              drag={isCenter ? "x" : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.2}
+              onDragEnd={(_, info) => {
+                if (info.offset.x < -40) next();
+                else if (info.offset.x > 40) prev();
+              }}
+              onClick={() => {
+                if (rel === 1) next();
+                else if (rel === 2) prev();
+              }}
+              className={`absolute w-[200px] aspect-[3/4] rounded-2xl overflow-hidden border bg-[#F7F3DD] shadow-[0_10px_28px_rgba(86,40,38,0.22)] ${
+                isCenter
+                  ? "border-[#E9C763]/70 cursor-grab active:cursor-grabbing"
+                  : "border-[#562826]/20 cursor-pointer"
+              }`}
+            >
+              <Image
+                src={src}
+                alt={`${altPrefix} ${idx + 1}`}
+                fill
+                sizes="200px"
+                className="object-cover object-center pointer-events-none"
+              />
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* Controls: <  • • •  > */}
+      <div className="flex items-center justify-center gap-4 mt-3">
+        <button
+          type="button"
+          onClick={prev}
+          aria-label={`Foto ${altPrefix} sebelumnya`}
+          className="w-8 h-8 rounded-full bg-[#FFFDEE] border border-[#562826]/20 flex items-center justify-center text-[#562826] hover:bg-[#F7F3DD] active:scale-95 transition-[background-color,transform] duration-150 cursor-pointer shadow-sm"
+        >
+          <ChevronLeft className="w-4 h-4" strokeWidth={1.75} />
+        </button>
+
+        <div className="flex items-center gap-2">
+          {photos.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setActiveIndex(idx)}
+              aria-label={`Pilih foto ${altPrefix} ${idx + 1}`}
+              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                activeIndex === idx
+                  ? "w-6 bg-[#562826]"
+                  : "w-2 bg-[#562826]/25 hover:bg-[#562826]/45"
+              }`}
+            />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={next}
+          aria-label={`Foto ${altPrefix} berikutnya`}
+          className="w-8 h-8 rounded-full bg-[#FFFDEE] border border-[#562826]/20 flex items-center justify-center text-[#562826] hover:bg-[#F7F3DD] active:scale-95 transition-[background-color,transform] duration-150 cursor-pointer shadow-sm"
+        >
+          <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -100,19 +244,9 @@ export default function CoupleSection() {
       </RevealOnScroll>
 
       {/* Groom (Yuvan) */}
-      <div className="relative z-10 max-w-[340px] mx-auto mb-10">
+      <div className="relative z-10 max-w-[360px] mx-auto mb-10">
         <RevealOnScroll delay={0}>
-          <div className="relative w-full aspect-[2/3] rounded-2xl overflow-hidden border border-[#562826]/12 bg-[#F7F3DD] mb-5">
-            <Image
-              src="/new_photos/bg_avatar_pria.png"
-              alt="Yuvan Adika Putra"
-              fill
-              sizes="(max-width: 480px) 100vw, 340px"
-              className="object-cover object-center"
-            />
-            <div className="absolute top-0 inset-x-0 h-16 bg-gradient-to-b from-[#FFFDEE] via-[#FFFDEE]/40 to-transparent z-10" />
-            <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-[#FFFDEE] via-[#FFFDEE]/50 to-transparent z-10" />
-          </div>
+          <PhotoWheel photos={yuvanPhotos} altPrefix="Yuvan Adika Putra" />
         </RevealOnScroll>
 
         <RevealOnScroll delay={0.08}>
@@ -164,19 +298,9 @@ export default function CoupleSection() {
       </RevealOnScroll>
 
       {/* Bride (Safira) */}
-      <div className="relative z-10 max-w-[340px] mx-auto">
+      <div className="relative z-10 max-w-[360px] mx-auto">
         <RevealOnScroll delay={0}>
-          <div className="relative w-full aspect-[2/3] rounded-2xl overflow-hidden border border-[#562826]/12 bg-[#F7F3DD] mb-5">
-            <Image
-              src="/new_photos/bg_avatar_wanita.png"
-              alt="Safira Tiara Putri"
-              fill
-              sizes="(max-width: 480px) 100vw, 340px"
-              className="object-cover object-center"
-            />
-            <div className="absolute top-0 inset-x-0 h-16 bg-gradient-to-b from-[#FFFDEE] via-[#FFFDEE]/40 to-transparent z-10" />
-            <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-[#FFFDEE] via-[#FFFDEE]/50 to-transparent z-10" />
-          </div>
+          <PhotoWheel photos={safiraPhotos} altPrefix="Safira Tiara Putri" />
         </RevealOnScroll>
 
         <RevealOnScroll delay={0.08}>

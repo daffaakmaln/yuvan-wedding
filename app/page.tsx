@@ -12,6 +12,7 @@ import CoupleSection from "@/components/CoupleSection";
 import EventSection from "@/components/EventSection";
 import LoveStory from "@/components/LoveStory";
 import GallerySection from "@/components/GallerySection";
+import PreweddingVideoSection from "@/components/PreweddingVideoSection";
 import GiftSection from "@/components/GiftSection";
 import GiftAddressSection from "@/components/GiftAddressSection";
 import RsvpSection from "@/components/RsvpSection";
@@ -87,8 +88,9 @@ function InvitationContent() {
             <EventSection />
             <LoveStory />
             <GallerySection />
+            {/* <PreweddingVideoSection /> */}
             <GiftSection />
-            <GiftAddressSection />
+            {/* <GiftAddressSection /> */}
             <RsvpSection />
             <FooterSection />
           </div>

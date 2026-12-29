@@ -5,24 +5,33 @@ import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import RevealOnScroll from "./RevealOnScroll";
+import { WayangDivider } from "./WayangOrnaments";
 
-const galleryImages = [
-  "/new_photos/1.jpg",
-  "/new_photos/2.jpg",
-  "/new_photos/3.jpg",
-  "/new_photos/4.jpg",
-  "/new_photos/5.jpg",
-  "/new_photos/6.jpg",
-  "/new_photos/7.jpg",
-  "/new_photos/8.jpg",
-  "/new_photos/9.jpg",
-  "/new_photos/10.jpg",
-  "/new_photos/11.jpg",
-  "/new_photos/12.jpg",
-];
+const YOUTUBE_VIDEO_ID = "dQw4w9WgXcQ";
+
+const preweddingImages = Array.from(
+  { length: 12 },
+  (_, i) => `/prewedding/${i + 1}.webp`,
+);
+
+const lamaranImages = Array.from(
+  { length: 12 },
+  (_, i) => `/new_photos/${i + 1}.jpg`,
+);
+
+type GalleryTab = "prewedding" | "lamaran";
 
 export default function GallerySection() {
+  const [activeTab, setActiveTab] = useState<GalleryTab>("prewedding");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const currentImages =
+    activeTab === "prewedding" ? preweddingImages : lamaranImages;
+
+  const handleSwitchTab = (tab: GalleryTab) => {
+    setActiveTab(tab);
+    setLightboxIndex(null);
+  };
 
   const openLightbox = (idx: number) => setLightboxIndex(idx);
   const closeLightbox = () => setLightboxIndex(null);
@@ -31,7 +40,7 @@ export default function GallerySection() {
     e.stopPropagation();
     if (lightboxIndex !== null) {
       setLightboxIndex(
-        (lightboxIndex - 1 + galleryImages.length) % galleryImages.length,
+        (lightboxIndex - 1 + currentImages.length) % currentImages.length,
       );
     }
   };
@@ -39,7 +48,7 @@ export default function GallerySection() {
   const nextImage = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (lightboxIndex !== null) {
-      setLightboxIndex((lightboxIndex + 1) % galleryImages.length);
+      setLightboxIndex((lightboxIndex + 1) % currentImages.length);
     }
   };
 
@@ -61,14 +70,117 @@ export default function GallerySection() {
           <h2 className="font-elegant text-3xl font-medium text-[#562826] mb-2">
             <b>Our Gallery</b>
           </h2>
-          <p className="font-body text-xs text-[#7A4B49] max-w-[300px] mx-auto mb-8 leading-relaxed">
+          <p className="font-body text-xs text-[#7A4B49] max-w-[300px] mx-auto mb-6 leading-relaxed">
             Potret singkat perjalanan kami menuju hari bahagia.
           </p>
         </RevealOnScroll>
 
+        {/* Gallery Switcher: Prewedding (utama) & Lamaran */}
+        <div className="inline-flex items-center gap-1.5 p-1 rounded-full bg-[#F7F3DD] border border-[#562826]/15 mb-12">
+          <button
+            type="button"
+            onClick={() => handleSwitchTab("prewedding")}
+            className={`px-4 py-1.5 rounded-full font-body text-xs font-medium transition-colors duration-150 cursor-pointer ${
+              activeTab === "prewedding"
+                ? "bg-[#562826] text-[#FFFDEE]"
+                : "text-[#7A4B49] hover:text-[#562826]"
+            }`}
+          >
+            Prewedding
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSwitchTab("lamaran")}
+            className={`px-4 py-1.5 rounded-full font-body text-xs font-medium transition-colors duration-150 cursor-pointer ${
+              activeTab === "lamaran"
+                ? "bg-[#562826] text-[#FFFDEE]"
+                : "text-[#7A4B49] hover:text-[#562826]"
+            }`}
+          >
+            Lamaran
+          </button>
+        </div>
+
+        {/* Cloud ornaments */}
+        <RevealOnScroll
+          direction="left"
+          delay={0.1}
+          className="pointer-events-none absolute -left-8 top-10 z-10 w-28"
+        >
+          <motion.div
+            animate={{ x: [0, 8, 0] }}
+            transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <Image
+              src="/resepsicloud.webp"
+              alt=""
+              width={180}
+              height={140}
+              className="w-full h-auto opacity-90"
+            />
+          </motion.div>
+        </RevealOnScroll>
+
+        <RevealOnScroll
+          direction="right"
+          delay={0.15}
+          className="pointer-events-none absolute -right-6 bottom-8 z-10 w-28"
+        >
+          <motion.div
+            animate={{ x: [0, -8, 0] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <Image
+              src="/akadcloud.webp"
+              alt=""
+              width={180}
+              height={100}
+              className="w-full h-auto opacity-90"
+            />
+          </motion.div>
+        </RevealOnScroll>
+
+        <div className="relative z-20 max-w-[360px] mx-auto">
+          {/* Video Frame with Outer Wayang Corner Ornament */}
+          <RevealOnScroll delay={0.08}>
+            <div className="relative w-full aspect-video">
+              <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[#E9C763]/35 bg-[#3A1A19] shadow-[0_8px_24px_rgba(0,0,0,0.28)]">
+                <iframe
+                  title="Video Prewedding Yuvan & Safira"
+                  src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?rel=0`}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full border-0"
+                />
+              </div>
+
+              <motion.div
+                aria-hidden="true"
+                initial={{ opacity: 0, scale: 1.04 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute -inset-3 z-10"
+              >
+                <Image
+                  src="/mapframe.png"
+                  alt=""
+                  fill
+                  sizes="384px"
+                  className="object-fill"
+                />
+              </motion.div>
+            </div>
+          </RevealOnScroll>
+        </div>
+
         {/* Photo Grid */}
-        <div className="grid grid-cols-2 gap-3 max-w-[360px] mx-auto">
-          {galleryImages.map((src, idx) => {
+        <div
+          key={activeTab}
+          className="mt-3 grid grid-cols-2 gap-3 max-w-[360px] mx-auto"
+        >
+          {currentImages.map((src, idx) => {
             const isWide = idx === 0 || idx === 7;
             const fromLeft =
               idx === 0 ||
@@ -82,8 +194,8 @@ export default function GallerySection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{
-                  duration: 3,
-                  delay: isWide ? 0 : fromLeft ? 0 : 0.25,
+                  duration: 2.2,
+                  delay: isWide ? 0 : fromLeft ? 0 : 0.45,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className={
@@ -93,12 +205,12 @@ export default function GallerySection() {
                 <button
                   type="button"
                   onClick={() => openLightbox(idx)}
-                  aria-label={`Lihat foto prewedding ${idx + 1}`}
+                  aria-label={`Lihat foto ${activeTab} ${idx + 1}`}
                   className="relative block w-full h-full rounded-xl overflow-hidden border border-[#562826]/12 bg-[#F7F3DD] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#562826]"
                 >
                   <Image
                     src={src}
-                    alt={`Prewedding Yuvan dan Safira ${idx + 1}`}
+                    alt={`${activeTab === "prewedding" ? "Prewedding" : "Lamaran"} Yuvan dan Safira ${idx + 1}`}
                     fill
                     sizes="(max-width: 480px) 50vw, 240px"
                     className="object-cover transition-opacity duration-200 hover:opacity-90"
@@ -149,8 +261,8 @@ export default function GallerySection() {
               className="relative w-full max-w-[420px] h-[72vh] rounded-xl overflow-hidden"
             >
               <Image
-                src={galleryImages[lightboxIndex]}
-                alt={`Foto prewedding ${lightboxIndex + 1}`}
+                src={currentImages[lightboxIndex]}
+                alt={`Foto ${activeTab} ${lightboxIndex + 1}`}
                 fill
                 sizes="(max-width: 480px) 100vw, 420px"
                 className="object-contain"

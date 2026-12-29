@@ -236,25 +236,9 @@ export default function EventSection() {
                   <span className="font-semibold">Minggu, 31 Januari 2027</span>
                 </div>
 
-                <div className="text-left bg-[#F7F3DD] rounded-xl px-4 py-3 space-y-2 border border-[#562826]/10 text-xs">
-                  <div className="flex justify-between gap-2 tabular-nums">
-                    <span className="text-[#7A4B49] font-medium">
-                      12.00 – 13.00 WIB
-                    </span>
-                    <span className="text-[#562826]">Sesi Pertama</span>
-                  </div>
-                  <div className="flex justify-between gap-2 tabular-nums">
-                    <span className="text-[#7A4B49] font-medium">
-                      13.00 – 14.00 WIB
-                    </span>
-                    <span className="text-[#562826]">Sesi Kedua</span>
-                  </div>
-                  <div className="flex justify-between gap-2 tabular-nums">
-                    <span className="text-[#7A4B49] font-medium">
-                      14.00 – 15.00 WIB
-                    </span>
-                    <span className="text-[#562826]">Sesi Ketiga</span>
-                  </div>
+                <div className="flex items-center justify-center gap-2 tabular-nums">
+                  <Clock className="w-4 h-4 text-[#7A4B49]" strokeWidth={1.5} />
+                  <span className="font-medium">12.00 – 15.00 WIB</span>
                 </div>
               </div>
             </div>
