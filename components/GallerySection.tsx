@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "motion/react";
 import RevealOnScroll from "./RevealOnScroll";
 import { WayangDivider } from "./WayangOrnaments";
 
-const YOUTUBE_VIDEO_ID = "dQw4w9WgXcQ";
+const YOUTUBE_VIDEO_ID = "G8-7tU8j60w";
 
 const preweddingImages = Array.from(
   { length: 12 },
@@ -57,11 +57,11 @@ export default function GallerySection() {
       {/* Background image */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Image
-          src="/gallery2.png"
+          src="/1gallery2.png"
           alt=""
           fill
           sizes="(max-width: 480px) 100vw, 480px"
-          className="object-cover object-center"
+          className="object-cover object-top"
         />
       </div>
 

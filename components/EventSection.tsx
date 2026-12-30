@@ -25,7 +25,7 @@ export default function EventSection() {
           alt=""
           fill
           sizes="(max-width: 480px) 100vw, 480px"
-          className="object-cover object-center"
+          className="object-cover object-top"
         />
       </div>
 

@@ -7,7 +7,7 @@ import RevealOnScroll from "./RevealOnScroll";
 import { GununganMark, WayangDivider } from "./WayangOrnaments";
 
 // Ganti dengan ID video YouTube Anda (bagian setelah v= atau youtu.be/)
-const YOUTUBE_VIDEO_ID = "dQw4w9WgXcQ";
+const YOUTUBE_VIDEO_ID = "G8-7tU8j60w";
 
 export default function PreweddingVideoSection() {
   return (
