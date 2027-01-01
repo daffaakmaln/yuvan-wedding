@@ -27,6 +27,15 @@ export default function CoverModal({
           transition={{ duration: 2.2, ease: slowEase }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#3A1A19]"
         >
+          {/* Preload bumper video while guest is on cover */}
+          <video
+            src="/fix.mp4"
+            preload="auto"
+            muted
+            playsInline
+            aria-hidden="true"
+            className="hidden"
+          />
           <div className="relative w-full max-w-[480px] h-full overflow-hidden bg-[#562826] border-x border-[#E9C763]/25 grid grid-cols-[24%_76%]">
             {/* Left vertical sidebar: SAVE THE DATE + vertical line */}
             <motion.div
