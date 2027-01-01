@@ -74,17 +74,19 @@ export default function HeroSection() {
           <p
             dir="rtl"
             lang="ar"
-            className="text-xl text-[#562826] leading-loose max-w-[360px] mx-auto mb-3 font-medium"
+            className="text-2xl text-[#562826] leading-loose max-w-[360px] mx-auto mb-3 font-medium"
           >
             وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا
             لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً
             ۗ اِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ
           </p>
-          <p className="font-body text-sm text-[#562826]/90 leading-relaxed max-w-[350px] mx-auto">
-            &ldquo;Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia
-            menciptakan pasangan-pasangan untukmu dari jenismu sendiri agar kamu
-            merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa cinta
-            dan kasih sayang.&rdquo;
+          <p className="font-body text-xs text-[#562826]/90 leading-relaxed max-w-[350px] mx-auto">
+            &ldquo;Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia
+            menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri
+            agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa
+            cinta dan kasih sayang. Sesungguhnya pada yang demikian itu
+            benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang
+            berpikir.&rdquo;
           </p>
           <p className="font-body text-xs text-[#562826] font-medium mt-2">
             Q.S. Ar-Rum: 21

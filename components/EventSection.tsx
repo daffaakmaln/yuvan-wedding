@@ -43,7 +43,7 @@ export default function EventSection() {
             <div className="text-center">
               <p className="font-body text-xs text-[#E9C763]/90">Akad Nikah</p>
               <p className="font-body text-xs font-medium text-[#FFFDEE] tabular-nums mt-0.5">
-                08.00 – 10.00
+                08.00
               </p>
             </div>
             <div className="border-x border-[#E9C763]/25 px-2">
@@ -171,14 +171,11 @@ export default function EventSection() {
                 </motion.div>
               </RevealOnScroll>
 
-              <h3 className="font-elegant text-2xl font-bold text-[#562826]">
-                Akad Nikah
+              <h3 className="font-elegant text-2xl font-bold text-[#562826] mb-4">
+                Akad Nikah & Temu
               </h3>
-              <p className="font-body text-xs text-[#7A4B49] mt-1 mb-4">
-                Pemberkatan dan Ijab Kabul
-              </p>
 
-              <div className="space-y-2 font-body text-sm text-[#562826]">
+              <div className="space-y-3 font-body text-sm text-[#562826]">
                 <div className="flex items-center justify-center gap-2">
                   <Calendar
                     className="w-4 h-4 text-[#7A4B49]"
@@ -186,9 +183,24 @@ export default function EventSection() {
                   />
                   <span className="font-semibold">Minggu, 31 Januari 2027</span>
                 </div>
-                <div className="flex items-center justify-center gap-2 tabular-nums">
-                  <Clock className="w-4 h-4 text-[#7A4B49]" strokeWidth={1.5} />
-                  <span className="font-medium">08.00 – 10.00 WIB</span>
+
+                <div className="bg-[#F7F3DD] rounded-xl px-4 py-3 space-y-2 border border-[#562826]/10 text-sm">
+                  <div className="flex justify-between gap-2 tabular-nums">
+                    <span className="text-[#7A4B49] font-medium">
+                      Akad Nikah
+                    </span>
+                    <span className="text-[#562826] font-semibold">
+                      08.00 WIB
+                    </span>
+                  </div>
+                  <div className="flex justify-between gap-2 tabular-nums">
+                    <span className="text-[#7A4B49] font-medium">
+                      Temu Manten
+                    </span>
+                    <span className="text-[#562826] font-semibold">
+                      10.00 WIB
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
