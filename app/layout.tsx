@@ -41,7 +41,7 @@ const radley = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yuvan-safira.vercel.app"),
+  metadataBase: new URL("https://www.weddingyuvansafira.web.id"),
 
   title: "The Wedding of Yuvan & Safira",
 
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     siteName: "The Wedding of Yuvan & Safira",
-    url: "https://yuvan-safira.vercel.app",
+    url: "https://www.weddingyuvansafira.web.id",
     title: "The Wedding of Yuvan & Safira",
     description: "Minggu, 31 Januari 2027 — Wates, Kediri",
     images: [
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "The Wedding of Yuvan & Safira",
     description: "Minggu, 31 Januari 2027 — Wates, Kediri",
-    images: ["/thumbnail.png"],
+    images: ["/thumbnail.jpg"],
   },
 
   robots: {
