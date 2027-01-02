@@ -119,10 +119,10 @@ export default function CoverModal({
                   className="w-full max-w-[230px] space-y-2.5"
                 >
                   <div>
-                    <p className="font-cotoris text-[11px] text-[#FFFDEE]/75">
+                    <p className="font-cotoris text-xs text-[#FFFDEE]/75">
                       Kepada Yth.
                     </p>
-                    <p className="font-cotoris text-sm text-[#E9C763] capitalize leading-snug">
+                    <p className="font-cotoris text-base text-[#E9C763] capitalize leading-snug">
                       {guestName}
                     </p>
                   </div>
